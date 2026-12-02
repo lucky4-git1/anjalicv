@@ -67,6 +67,9 @@ export const KoiPondContactSection: React.FC<KoiPondContactSectionProps> = ({
     setActiveDrawer(category);
     if (drawerRef.current && !drawerRef.current.open) {
       drawerRef.current.showModal();
+      drawerRef.current
+        .querySelector<HTMLElement>(".koi-drawer-close")
+        ?.focus({ preventScroll: true });
     }
   };
 
@@ -339,20 +342,24 @@ export const KoiPondContactSection: React.FC<KoiPondContactSectionProps> = ({
           border-radius: 999px;
           padding: 0 22px;
           color: rgba(255, 250, 243, .92);
-          background: var(--water-pill);
-          box-shadow: inset 0 1px rgba(255, 255, 255, .1), 0 6px 18px rgba(2, 20, 22, .08);
-          backdrop-filter: blur(10px) saturate(125%);
-          -webkit-backdrop-filter: blur(10px) saturate(125%);
+          background: rgba(8, 34, 35, .72);
+          box-shadow: inset 0 1px rgba(255, 255, 255, .14), 0 6px 18px rgba(2, 20, 22, .12);
           text-decoration: none;
           font-size: 15px;
           font-weight: 500;
           letter-spacing: -.01em;
-          transition: border-color .28s, background .28s, translate .28s, box-shadow .28s;
+          transition: border-color .28s, background .28s, box-shadow .28s;
           cursor: pointer;
           font-family: inherit;
         }
+        .koi-pond-wrapper[data-mode="day"] .koi-nav .koi-tab,
+        .koi-pond-wrapper[data-mode="day"] .koi-day-toggle {
+          background: rgba(17, 63, 55, .68);
+        }
         .koi-nav .koi-tab {
-          animation: koi-float-tab 5.8s ease-in-out infinite;
+          left: 0;
+          top: 0;
+          will-change: transform;
           white-space: nowrap;
         }
         .koi-nav .koi-tab:hover {
@@ -394,26 +401,31 @@ export const KoiPondContactSection: React.FC<KoiPondContactSectionProps> = ({
           white-space: nowrap;
         }
         .koi-drawer {
+          position: fixed;
+          inset: 0;
           width: min(460px, calc(100vw - 32px));
           max-width: none;
           max-height: min(78vh, 620px);
+          height: fit-content;
           padding: 28px;
           overflow: auto;
-          border: 1px solid rgba(244, 222, 204, .3);
-          border-radius: 26px;
+          border: 1px solid rgba(255, 236, 240, .42);
+          border-radius: 28px;
           color: #f8f3ea;
-          background: linear-gradient(155deg, rgba(22, 62, 59, .97), rgba(8, 33, 35, .98));
-          box-shadow: 0 24px 90px rgba(0, 14, 18, .48), inset 0 1px rgba(255, 255, 255, .08);
+          background: linear-gradient(155deg, rgba(255, 255, 255, .17) 0%, rgba(203, 120, 133, .14) 48%, rgba(12, 42, 42, .56) 100%);
+          -webkit-backdrop-filter: blur(18px) saturate(1.45);
+          backdrop-filter: blur(18px) saturate(1.45);
+          box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .52), inset 0 -1.5px 2px rgba(203, 120, 133, .22), 0 28px 80px rgba(2, 16, 18, .48);
           pointer-events: auto;
           margin: auto;
+          will-change: transform, opacity;
         }
         .koi-drawer[open] {
           display: block;
-          animation: koi-drawer-in .22s ease-out both;
+          animation: koi-drawer-in .26s cubic-bezier(.22, 1, .36, 1) both;
         }
         .koi-drawer::backdrop {
-          background: rgba(2, 19, 22, .48);
-          backdrop-filter: blur(8px);
+          background: rgba(4, 20, 22, .42);
         }
         @keyframes koi-drawer-in {
           from { opacity: 0; transform: translateY(12px) scale(.98); }
@@ -471,10 +483,11 @@ export const KoiPondContactSection: React.FC<KoiPondContactSectionProps> = ({
           align-items: center;
           gap: 12px;
           padding: 12px;
-          border: 1px solid rgba(242, 225, 207, .18);
+          border: 1px solid rgba(255, 232, 238, .24);
           border-radius: 16px;
           color: #fbf7f0;
-          background: rgba(255, 255, 255, .055);
+          background: rgba(255, 255, 255, .09);
+          box-shadow: inset 0 1px rgba(255, 255, 255, .2);
           text-align: left;
           text-decoration: none;
           cursor: pointer;
@@ -483,8 +496,8 @@ export const KoiPondContactSection: React.FC<KoiPondContactSectionProps> = ({
         .koi-app-option:hover, .koi-app-option:focus-visible {
           outline: none;
           transform: translateY(-2px);
-          border-color: rgba(242, 180, 199, .65);
-          background: rgba(255, 255, 255, .11);
+          border-color: rgba(242, 180, 199, .75);
+          background: rgba(255, 255, 255, .18);
         }
         .koi-app-mark {
           width: 40px;

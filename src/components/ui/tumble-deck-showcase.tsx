@@ -160,10 +160,10 @@ export default function TumbleDeckShowcase({
     const fit = () => {
       const W0 = root.clientWidth
       const H0 = root.clientHeight
-      const wFrac = W0 < 420 ? 0.8 : 0.78
-      const h = Math.max(80, Math.min((W0 * wFrac) / aspect, H0 * 0.56, 780))
+      const wFrac = W0 < 420 ? 0.86 : 0.84
+      const h = Math.max(100, Math.min((W0 * wFrac) / aspect, H0 * 0.66, 820))
       const w = h * aspect
-      const top = H0 / 2 - 0.54 * h
+      const top = H0 / 2 - 0.56 * h
       geo.current = { h, gap: 0.24 * h }
       scene.style.perspective = `${6 * h}px`
       scene.style.perspectiveOrigin = `50% ${top - 1.66 * h}px`

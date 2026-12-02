@@ -34,7 +34,7 @@ const cards: TumbleCard[] = [
 export default function TumbleDeckDemo() {
   return (
     <section
-      className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] h-[100dvh] min-h-[620px] pt-20 sm:pt-24 flex flex-col overflow-hidden"
+      className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] h-[100dvh] min-h-[640px] pt-20 sm:pt-24 flex flex-col overflow-hidden bg-gradient-to-b from-[#F9EAE6] via-[#F7E3DE] to-[#F5DCD6] border-t border-[#CB7885]/20"
       style={
         {
           "--color-background": "#F9EAE6",
@@ -44,12 +44,19 @@ export default function TumbleDeckDemo() {
       aria-label="Editorial Web and Digital Deck"
     >
       {/* Editorial Header in normal flow above the 3D deck */}
-      <div className="shrink-0 text-center px-4 pt-2 pb-2 z-20 pointer-events-none select-none">
+      <div className="shrink-0 text-center px-4 pt-1 pb-2 z-20 pointer-events-none select-none">
+        <div className="inline-flex items-center gap-2.5 mb-1.5">
+          <span className="h-[1px] w-6 bg-[#CB7885]/60" />
+          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#893941] font-semibold">
+            Interactive 3D Web Archive
+          </span>
+          <span className="h-[1px] w-6 bg-[#CB7885]/60" />
+        </div>
         <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#893941] font-normal tracking-wide">
           Editorial Web &amp; Digital Deck
         </h3>
         <p className="text-xs sm:text-sm font-mono text-[#5E6623] mt-1 leading-relaxed">
-          Scroll, drag, click, or use arrow keys to flip through the interactive 3D deck
+          Scroll, drag, click, or use arrow keys to flip through all 6 showcase pages
         </p>
       </div>
 

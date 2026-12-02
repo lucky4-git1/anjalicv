@@ -553,7 +553,7 @@ export function initKoiPond({
   function resize() {
     const rect = section.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    width = rect.width; height = rect.height; dpr = Math.min(devicePixelRatio || 1, 1.75);
+    width = rect.width; height = rect.height; dpr = Math.min(devicePixelRatio || 1, 1.25);
     for (const canvas of [waterCanvas, artCanvas]) {
       canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
       canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
@@ -869,11 +869,8 @@ export function initKoiPond({
           }
         }
       }
-      tab.element.style.left=`${x}px`;
-      tab.element.style.top=`${y}px`;
-      tab.element.style.right='auto';tab.element.style.bottom='auto';
       const tilt=Math.max(-2.4,Math.min(2.4,f.vx*1.5));
-      tab.element.style.transform=`translate(-50%,-50%) rotate(${tilt.toFixed(2)}deg)`;
+      tab.element.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${tilt.toFixed(2)}deg)`;
       placed.push({x,y,w,h});
     }
   }

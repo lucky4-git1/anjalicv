@@ -1,9 +1,18 @@
-import React, { useState } from "react"
+import React, { Suspense, lazy, useState } from "react"
 import { Navigation } from "./components/Navigation"
 import { HeroSection } from "./components/HeroSection"
-import { EditorialPortfolioBoard } from "./components/EditorialPortfolioBoard"
-import { CvModal } from "./components/CvModal"
-import { ContactModal } from "./components/ContactModal"
+
+const EditorialPortfolioBoard = lazy(() =>
+  import("./components/EditorialPortfolioBoard").then((m) => ({
+    default: m.EditorialPortfolioBoard,
+  }))
+)
+const CvModal = lazy(() =>
+  import("./components/CvModal").then((m) => ({ default: m.CvModal }))
+)
+const ContactModal = lazy(() =>
+  import("./components/ContactModal").then((m) => ({ default: m.ContactModal }))
+)
 
 export default function App() {
   const [cvModalOpen, setCvModalOpen] = useState(false)
@@ -24,23 +33,31 @@ export default function App() {
           onOpenContactModal={() => setContactModalOpen(true)}
         />
 
-        {/* SECTIONS 2–8: Editorial Portfolio Board (Follows Reference 2 Grid Composition) */}
-        <EditorialPortfolioBoard
-          onOpenCvModal={() => setCvModalOpen(true)}
-          onOpenContactModal={() => setContactModalOpen(true)}
-        />
+        {/* SECTIONS 2–8: Editorial Portfolio Board (Lazy-loaded for fast initial paint) */}
+        <Suspense fallback={<div className="min-h-screen bg-[#F9EAE6]" />}>
+          <EditorialPortfolioBoard
+            onOpenCvModal={() => setCvModalOpen(true)}
+            onOpenContactModal={() => setContactModalOpen(true)}
+          />
+        </Suspense>
       </main>
 
       {/* Interactive Modals */}
-      <CvModal
-        isOpen={cvModalOpen}
-        onClose={() => setCvModalOpen(false)}
-      />
+      <Suspense fallback={null}>
+        {cvModalOpen && (
+          <CvModal
+            isOpen={cvModalOpen}
+            onClose={() => setCvModalOpen(false)}
+          />
+        )}
 
-      <ContactModal
-        isOpen={contactModalOpen}
-        onClose={() => setContactModalOpen(false)}
-      />
+        {contactModalOpen && (
+          <ContactModal
+            isOpen={contactModalOpen}
+            onClose={() => setContactModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   )
 }

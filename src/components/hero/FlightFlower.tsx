@@ -32,13 +32,14 @@ export const FlightFlower: React.FC = () => {
       window.addEventListener("mousemove", handleMouseMove, { passive: true })
     }
 
-    // ScrollTrigger to scrub flight progress with smooth physics momentum
+    // ScrollTrigger to scrub flight progress 1:1 with scroll (zero overshoot lag)
     const trigger = ScrollTrigger.create({
       trigger: "#hero",
       start: "top top",
       endTrigger: "#portrait-flower-anchor",
       end: "center 42%",
-      scrub: 1.2,
+      scrub: true,
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         flight.p = self.progress
         if (self.progress >= 0.88) {
@@ -46,6 +47,19 @@ export const FlightFlower: React.FC = () => {
         }
       }
     })
+
+    // Refresh ScrollTrigger once lazy-loaded #portrait-flower-anchor mounts
+    let refreshObserver: MutationObserver | null = null
+    if (!document.getElementById("portrait-flower-anchor")) {
+      refreshObserver = new MutationObserver(() => {
+        if (document.getElementById("portrait-flower-anchor")) {
+          ScrollTrigger.refresh()
+          refreshObserver?.disconnect()
+          refreshObserver = null
+        }
+      })
+      refreshObserver.observe(document.body, { childList: true, subtree: true })
+    }
 
     // Dirty-check state so we don't thrash layout/DOM at 120fps when idle or offscreen
     let lastScrollY = -1
@@ -82,18 +96,20 @@ export const FlightFlower: React.FC = () => {
       if (!heroAnchor || !portraitAnchor) return
 
       const portRect = portraitAnchor.getBoundingClientRect()
+      // Lock cleanly onto the portrait photo once it reaches the upper-middle viewport
+      const effectiveP = portRect.top <= window.innerHeight * 0.42 ? 1 : p
 
       // Smooth pointer parallax falloff
       mousePos.currentX += (mousePos.targetX - mousePos.currentX) * 0.1
       mousePos.currentY += (mousePos.targetY - mousePos.currentY) * 0.1
-      const mouseFactor = Math.max(0, 1 - p * 6)
+      const mouseFactor = Math.max(0, 1 - effectiveP * 6)
 
       lastScrollY = scrollY
       lastP = p
       lastMX = mousePos.currentX
       lastMY = mousePos.currentY
 
-      if (p >= 1 && portRect.bottom <= 0) {
+      if (effectiveP >= 1 && portRect.bottom <= 0) {
         container.style.opacity = "0"
         container.style.visibility = "hidden"
         return
@@ -124,7 +140,7 @@ export const FlightFlower: React.FC = () => {
       const endY = portRect.top + portRect.height / 2
 
       // Silky cubic-bezier easing for the journey
-      const easedP = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
+      const easedP = effectiveP < 0.5 ? 4 * effectiveP * effectiveP * effectiveP : 1 - Math.pow(-2 * effectiveP + 2, 3) / 2
 
       let curX: number
       let curY: number
@@ -132,13 +148,13 @@ export const FlightFlower: React.FC = () => {
       let curRot: number
       let curOpacity = 1
 
-      if (p < 1) {
+      if (effectiveP < 1) {
         // In flight: smooth glide with botanical arc (lift + drift)
         curX = startX + (endX - startX) * easedP
         curY = startY + (endY - startY) * easedP
 
         // Organic arc trajectory: gentle aerodynamic lift as flower travels
-        const arc = Math.sin(p * Math.PI)
+        const arc = Math.sin(effectiveP * Math.PI)
         curX += arc * -32
         curY += arc * -48
 
@@ -158,10 +174,10 @@ export const FlightFlower: React.FC = () => {
       }
 
       if (prefersReducedMotion) {
-        curX = p > 0.5 ? endX : startX
-        curY = p > 0.5 ? endY : startY
-        curScale = p > 0.5 ? 0.25 : 1.0
-        curRot = p > 0.5 ? -26 : 0
+        curX = effectiveP > 0.5 ? endX : startX
+        curY = effectiveP > 0.5 ? endY : startY
+        curScale = effectiveP > 0.5 ? 0.25 : 1.0
+        curRot = effectiveP > 0.5 ? -26 : 0
       }
 
       // Apply transform with GPU acceleration
@@ -197,6 +213,7 @@ export const FlightFlower: React.FC = () => {
     return () => {
       gsap.ticker.remove(renderFrame)
       trigger.kill()
+      if (refreshObserver) refreshObserver.disconnect()
       if (floatTween) floatTween.kill()
       window.removeEventListener("mousemove", handleMouseMove)
     }

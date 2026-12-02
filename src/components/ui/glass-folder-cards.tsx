@@ -71,8 +71,8 @@ export type GlassFolderProps = {
   label?: string
   /** The second line. Defaults to the number of files, which rolls as you add. */
   meta?: string
-  /** `light` is milk glass, `dark` is smoked glass. */
-  tone?: "light" | "dark"
+  /** `light` is milk glass, `dark` is smoked glass, `pink` is rose-quartz glass. */
+  tone?: "light" | "dark" | "pink"
   /** What the back panel holds. A preset, your own recipe, or `none` for a plain frosted back. */
   art?: FolderArt
   /** A different arrangement of the same recipe. */
@@ -961,6 +961,7 @@ const GF_CSS = `
   background: linear-gradient(180deg, #f3f3f4 0%, #e3e3e6 100%);
 }
 .gf-root[data-tone="dark"] .gf-back { background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%); }
+.gf-root[data-tone="pink"] .gf-back { background: linear-gradient(180deg, #f3c4cd 0%, #cb7885 100%); }
 .gf-art {
   position: absolute;
   left: -12px;
@@ -1127,8 +1128,8 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   width: 340px;
   height: 198px;
   z-index: 10;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
   transform-origin: 50% 100%;
   transform: perspective(760px) rotateX(var(--gf-hinge));
   transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);
@@ -1148,6 +1149,15 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 }
 .gf-root[data-tone="dark"] .gf-tint {
   background: linear-gradient(180deg, rgba(18, 18, 20, .18) 0%, rgba(14, 14, 16, .62) 46%, rgba(8, 8, 10, .94) 100%);
+}
+.gf-root[data-tone="pink"] {
+  --gf-ink: #4A1920;
+}
+.gf-root[data-tone="pink"] .gf-tint {
+  background: linear-gradient(180deg, rgba(249, 234, 230, .26) 0%, rgba(235, 166, 179, .62) 44%, rgba(203, 120, 133, .92) 100%);
+}
+.gf-root[data-tone="pink"] .gf-front-rim path {
+  stroke: rgba(255, 232, 238, .65);
 }
 .gf-spec {
   position: absolute;

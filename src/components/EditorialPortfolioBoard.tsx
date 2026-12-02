@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"
+import React, { Suspense, lazy, useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import {
   Mail,
@@ -19,12 +19,22 @@ import {
 } from "lucide-react"
 import confetti from "canvas-confetti"
 import { PORTFOLIO_DATA } from "../data/portfolioData"
-import SocialCards, { CardItem } from "./ui/card-fan-carousel"
-import { GlassFoldersWorkShowcase } from "./GlassFoldersWorkShowcase"
+import type { CardItem } from "./ui/card-fan-carousel"
 import type { WorksWheelItem } from "./ui/works-wheel"
-import PhoneMockupBasic from "./ui/phone-mockups-1"
-import TumbleDeckDemo from "./ui/tumble-deck-demo"
-import { KoiPondContactSection } from "./KoiPondContactSection"
+
+const SocialCards = lazy(() => import("./ui/card-fan-carousel"))
+const GlassFoldersWorkShowcase = lazy(() =>
+  import("./GlassFoldersWorkShowcase").then((m) => ({
+    default: m.GlassFoldersWorkShowcase,
+  }))
+)
+const PhoneMockupBasic = lazy(() => import("./ui/phone-mockups-1"))
+const TumbleDeckDemo = lazy(() => import("./ui/tumble-deck-demo"))
+const KoiPondContactSection = lazy(() =>
+  import("./KoiPondContactSection").then((m) => ({
+    default: m.KoiPondContactSection,
+  }))
+)
 
 export interface WorkSample {
   id: string
@@ -630,7 +640,9 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
 
           {/* Interactive Phone Mockup Carousel */}
           <div className="max-w-6xl mx-auto px-4 w-full">
-            <PhoneMockupBasic />
+            <Suspense fallback={<div className="min-h-[520px]" />}>
+              <PhoneMockupBasic />
+            </Suspense>
           </div>
           </div>
 
@@ -646,15 +658,21 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </p>
               </div>
 
-              <SocialCards cards={CAMPAIGN_FAN_CARDS} />
+              <Suspense fallback={<div className="h-[23rem] w-full" />}>
+                <SocialCards cards={CAMPAIGN_FAN_CARDS} />
+              </Suspense>
             </div>
           </div>
 
           {/* Archival Glass Folders & 3D Works Wheel Showcase */}
-          <GlassFoldersWorkShowcase onSelectProject={handleShowcaseSelect} />
+          <Suspense fallback={<div className="min-h-[100dvh] bg-[#211D1D]" />}>
+            <GlassFoldersWorkShowcase onSelectProject={handleShowcaseSelect} />
+          </Suspense>
 
           {/* 3D Scroll-Driven Tumble Deck Showcase */}
-          <TumbleDeckDemo />
+          <Suspense fallback={<div className="h-[100dvh] bg-[#F9EAE6]" />}>
+            <TumbleDeckDemo />
+          </Suspense>
         </section>
 
 
@@ -664,11 +682,13 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
         {/* ════════════════════════════════════════════════════════════════════
             SECTION 8: INTERACTIVE 3D KOI POND CONTACT SECTION
         ════════════════════════════════════════════════════════════════════ */}
-        <KoiPondContactSection
-          email={personal.email}
-          fullName={personal.fullName}
-          onOpenContactModal={onOpenContactModal}
-        />
+        <Suspense fallback={<div className="h-[100svh] bg-[#0d3333]" />}>
+          <KoiPondContactSection
+            email={personal.email}
+            fullName={personal.fullName}
+            onOpenContactModal={onOpenContactModal}
+          />
+        </Suspense>
 
       </div>
 

@@ -1,12 +1,44 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { Suspense, lazy, useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { Compass, X, ArrowUpRight, Eye } from "lucide-react"
-import GlassFolder, { FolderFile } from "@/components/ui/glass-folder-cards"
-import WorksWheel, { WorksWheelItem } from "@/components/ui/works-wheel"
+import GlassFolder, { FolderFile, ArtRecipe } from "@/components/ui/glass-folder-cards"
+import type { WorksWheelItem } from "@/components/ui/works-wheel"
 import { LiquidButton } from "@/components/ui/liquid-button"
+
+const WorksWheel = lazy(() => import("@/components/ui/works-wheel"))
+
+const PINK_FOLDER_ART: Record<"reels" | "lookbooks" | "strategy", ArtRecipe> = {
+  reels: {
+    style: "streak",
+    colors: ["#fff4f6", "#f5cad2", "#cb7885", "#893941", "#f9eae6"],
+    scale: 0.72,
+    warp: 1.5,
+    angle: -0.55,
+    gloss: 0.28,
+    veins: 0.15,
+  },
+  lookbooks: {
+    style: "marble",
+    colors: ["#f9eae6", "#e8a8b3", "#cb7885", "#893941", "#5a1e26"],
+    scale: 0.68,
+    warp: 2.6,
+    angle: -0.4,
+    gloss: 0.45,
+    veins: 0.35,
+  },
+  strategy: {
+    style: "streak",
+    colors: ["#ffeff3", "#e295a2", "#cb7885", "#9e424e", "#f9eae6"],
+    scale: 0.75,
+    warp: 1.8,
+    angle: 0.45,
+    gloss: 0.32,
+    veins: 0.2,
+  },
+}
 
 export interface ShowcaseProject {
   id: string
@@ -267,7 +299,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
             <GlassFolder
               label="Viral Social Reels"
               meta="7 Projects"
-              art="aurora"
+              tone="pink"
+              art={PINK_FOLDER_ART.reels}
               seed={3}
               width={310}
               open={openFolder === "reels"}
@@ -302,8 +335,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
             <GlassFolder
               label="Aesthetic Lookbooks"
               meta="7 Projects"
-              tone="dark"
-              art="ember"
+              tone="pink"
+              art={PINK_FOLDER_ART.lookbooks}
               seed={11}
               width={310}
               action="more"
@@ -343,7 +376,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
             <GlassFolder
               label="Strategy & Growth"
               meta="6 Projects"
-              art="verdant"
+              tone="pink"
+              art={PINK_FOLDER_ART.strategy}
               seed={19}
               width={310}
               action="add"
@@ -480,18 +514,20 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
 
                 {/* 3D Works Wheel Stage — Fills the entire rest of the screen */}
                 <div className="relative z-10 flex-1 w-full h-[calc(100vh-68px)] overflow-hidden bg-gradient-to-b from-[#181516]/85 via-[#0e0b0c]/95 to-[#181516]/85">
-                  <WorksWheel
-                    key={activeTab}
-                    items={activeCollection.items}
-                    label={activeCollection.wheelLabel}
-                    action="View"
-                    activeIndex={wheelActiveIndex}
-                    onItemSelect={(item) => {
-                      if (onSelectProject) {
-                        onSelectProject(item)
-                      }
-                    }}
-                  />
+                  <Suspense fallback={<div className="size-full bg-[#0e0b0c]" />}>
+                    <WorksWheel
+                      key={activeTab}
+                      items={activeCollection.items}
+                      label={activeCollection.wheelLabel}
+                      action="View"
+                      activeIndex={wheelActiveIndex}
+                      onItemSelect={(item) => {
+                        if (onSelectProject) {
+                          onSelectProject(item)
+                        }
+                      }}
+                    />
+                  </Suspense>
                 </div>
               </motion.div>
             )}

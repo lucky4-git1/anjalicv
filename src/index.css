@@ -14,8 +14,17 @@
 
   --color-background: #211D1D;
   --color-foreground: #F5F3EC;
-  --color-muted: #2d2627;
-  --color-muted-foreground: #CB7885;
+  --color-card: #FFFEFA;
+  --color-card-foreground: #211D1D;
+  --color-border: rgba(137, 57, 65, 0.22);
+  --color-ring: #CB7885;
+  --color-muted: #F5F3EC;
+  --color-muted-foreground: #893941;
+  --color-chart-1: #893941;
+  --color-chart-2: #CB7885;
+  --color-chart-3: #D4D994;
+  --color-chart-4: #5E6623;
+  --color-chart-5: #A84A56;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-editorial: "Playfair Display", "Cormorant Garamond", serif;

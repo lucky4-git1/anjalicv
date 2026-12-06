@@ -38,6 +38,11 @@ const AboutSideLily = lazy(() =>
     default: m.AboutSideLily,
   }))
 )
+const SkillsLanyardSection = lazy(() =>
+  import("./SkillsLanyardSection").then((m) => ({
+    default: m.SkillsLanyardSection,
+  }))
+)
 
 export interface WorkSample {
   id: string
@@ -488,157 +493,11 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
         </section>
 
         {/* ════════════════════════════════════════════════════════════════════
-            SECTION 2B: SKILLS & DISCIPLINES (BELOW ABOUT ME)
+            SECTION 2B: SKILLS & DISCIPLINES INTERACTIVE LANYARD WALL
         ════════════════════════════════════════════════════════════════════ */}
-        <section id="skills" className="min-h-[100dvh] flex items-center py-12 sm:py-16 scroll-mt-24">
-          <div className="w-full rounded-2xl bg-[#893941] text-[#F5F3EC] p-6 sm:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.25)] border border-[#CB7885]/20 relative overflow-hidden">
-            {/* Soft decorative background glows */}
-            <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#CB7885]/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#D4D994]/15 blur-3xl pointer-events-none" />
-
-            <div>
-              {/* Header with cute moodboard tag */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#CB7885]/30 mb-4">
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#D4D994] font-bold flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4D994]" />
-                  Creative Arsenal
-                </span>
-                <span className="text-[10px] font-mono tracking-wider text-[#FDE8EC] bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15 shadow-xs">
-                  ˚୨୧ Pinterest Moodboard ✿
-                </span>
-              </div>
-
-              {/* Title and cute description */}
-              <div className="mb-4">
-                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#FFFEFA] leading-tight">
-                  Skills & Disciplines
-                </h2>
-                <p className="text-[11px] font-mono text-zinc-300 mt-1">
-                  Interactive creative arsenal • Click any card to favorite ♡
-                </p>
-              </div>
-
-              {/* Interactive Category Tabs */}
-              <div className="flex items-center gap-1.5 mb-4 p-1 rounded-xl bg-black/25 border border-white/10">
-                {[
-                  { id: "all", label: "✿ All", count: 18 },
-                  { id: "design", label: "✦ Design", count: 6 },
-                  { id: "tools", label: "✎ Tools", count: 6 },
-                  { id: "tech", label: "⚡ Code", count: 6 }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveSkillTab(tab.id as any)}
-                    className={`flex-1 py-1.5 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95 ${
-                      activeSkillTab === tab.id
-                        ? "bg-[#D4D994] text-[#211D1D] font-bold shadow-xs scale-[1.02]"
-                        : "text-white/70 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full ${
-                        activeSkillTab === tab.id
-                          ? "bg-[#211D1D]/15 text-[#211D1D]"
-                          : "bg-white/10 text-white/50"
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Cute Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                {filteredSkills.map((skill) => {
-                  const Icon = skill.icon
-                  const isLiked = likedSkills[skill.name]
-
-                  return (
-                    <div
-                      key={skill.name}
-                      onClick={(e) => handleLikeSkill(skill.name, e)}
-                      className="relative p-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-[#CB7885]/30 hover:border-[#D4D994] transition-all duration-300 group cursor-pointer overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 active:scale-[0.97] flex flex-col justify-between"
-                    >
-                      {/* Pinterest-style soft ambient sheen */}
-                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
-
-                      <div>
-                        {/* Card Top: Micro Icon + Badge + Like Button */}
-                        <div className="flex items-center justify-between gap-1.5 mb-2">
-                          <div className="flex items-center gap-1.5">
-                            <div className="w-7 h-7 rounded-lg bg-[#D4D994]/20 text-[#D4D994] flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 group-hover:bg-[#D4D994] group-hover:text-[#211D1D] transition-all duration-300 shrink-0 shadow-xs">
-                              <Icon className="w-3.5 h-3.5" />
-                            </div>
-                            <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-[#D4D994] border border-[#D4D994]/20 group-hover:border-[#D4D994]/60 group-hover:bg-[#D4D994]/10 transition-colors">
-                              {skill.badge}
-                            </span>
-                          </div>
-
-                          {/* Interactive Heart Button */}
-                          <button
-                            type="button"
-                            onClick={(e) => handleLikeSkill(skill.name, e)}
-                            className="p-1 rounded-full text-white/40 hover:text-white transition-transform active:scale-125"
-                            aria-label={`Favorite ${skill.name}`}
-                          >
-                            <Heart
-                              className={`w-3.5 h-3.5 transition-all duration-300 ${
-                                isLiked
-                                  ? "fill-[#FFB6C1] text-[#FFB6C1] scale-110"
-                                  : "text-white/40 group-hover:text-[#FFB6C1]"
-                              }`}
-                            />
-                          </button>
-                        </div>
-
-                        {/* Skill Title */}
-                        <h4 className="text-xs sm:text-[12.5px] font-medium text-[#FFFEFA] group-hover:text-[#D4D994] transition-colors leading-snug line-clamp-1">
-                          {skill.name}
-                        </h4>
-                      </div>
-
-                      {/* Card Bottom: Animated Micro Elements inside the card */}
-                      <div className="mt-2.5 pt-2 border-t border-white/10">
-                        <div className="flex items-center justify-between text-[10px] font-mono">
-                          <span className="text-[#D4D994] group-hover:text-white transition-colors flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D4D994] group-hover:animate-ping" />
-                            {skill.cuteTag}
-                          </span>
-                          <span className="text-white/60 group-hover:text-[#D4D994] transition-colors font-bold">
-                            {skill.affinity}
-                          </span>
-                        </div>
-
-                        {/* Animated progress bar that fills and glows smoothly on hover */}
-                        <div className="w-full h-1 bg-black/25 rounded-full overflow-hidden mt-1.5">
-                          <div
-                            className="h-full bg-gradient-to-r from-[#CB7885] via-[#FDE8EC] to-[#D4D994] rounded-full transition-all duration-500 ease-out group-hover:brightness-125"
-                            style={{ width: skill.affinity }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Bottom Plaque with Live Favorite Counter */}
-            <div className="pt-4 border-t border-[#CB7885]/20 mt-4 flex items-center justify-between text-[11px] font-mono text-[#D4D994]">
-              <span className="flex items-center gap-1.5">
-                <Heart className="w-3.5 h-3.5 fill-[#FFB6C1] text-[#FFB6C1] animate-pulse" />
-                <span className="text-[#FFFEFA]">
-                  {likedCount > 0
-                    ? `${likedCount} / ${CUTE_SKILLS.length} Skills Favorited ♡`
-                    : "Tap card heart to favorite ♡"}
-                </span>
-              </span>
-              <span className="text-[#D4D994]">100% Code & Craft</span>
-            </div>
-          </div>
-        </section>
+        <Suspense fallback={<div className="min-h-[100dvh] bg-[#893941]" />}>
+          <SkillsLanyardSection onOpenCvModal={onOpenCvModal} />
+        </Suspense>
 
 
         {/* ════════════════════════════════════════════════════════════════════

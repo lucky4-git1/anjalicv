@@ -10,6 +10,45 @@ import { LiquidButton } from "@/components/ui/liquid-button"
 
 const WorksWheel = lazy(() => import("@/components/ui/works-wheel"))
 
+const PINK_CARD_DESIGNS: Record<"blush" | "rose" | "petal" | "velvet", ArtRecipe> = {
+  blush: {
+    style: "marble",
+    colors: ["#fff5f7", "#fbd3dc", "#f29fb1", "#cb7885", "#f9eae6"],
+    scale: 0.72,
+    warp: 2.1,
+    angle: -0.45,
+    gloss: 0.42,
+    veins: 0.22,
+  },
+  rose: {
+    style: "streak",
+    colors: ["#ffeff3", "#f4b6c2", "#e08193", "#a84654", "#f9eae6"],
+    scale: 0.68,
+    warp: 1.6,
+    angle: 0.52,
+    gloss: 0.36,
+    veins: 0.18,
+  },
+  petal: {
+    style: "marble",
+    colors: ["#fff8fa", "#f8cad4", "#e799aa", "#c26374", "#f5d6dd"],
+    scale: 0.76,
+    warp: 2.5,
+    angle: 0.28,
+    gloss: 0.48,
+    veins: 0.28,
+  },
+  velvet: {
+    style: "streak",
+    colors: ["#ffeaf0", "#efabb9", "#cb7885", "#893941", "#f6cfd7"],
+    scale: 0.65,
+    warp: 1.9,
+    angle: -0.65,
+    gloss: 0.38,
+    veins: 0.24,
+  },
+}
+
 type CollectionKey = "reels" | "lookbooks" | "strategy" | "identity"
 
 const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
@@ -84,10 +123,10 @@ const COLLECTIONS: Record<
     art: "aurora",
     seed: 3,
     files: [
-      { name: "Komorebi Paris", meta: "4.2M Views · Reel", art: "aurora" },
-      { name: "Silk & Radiance", meta: "2.8M Views · Beauty", art: "ember" },
-      { name: "Sovereign Muse", meta: "3.6M Views · Fashion", art: "dusk" },
-      { name: "Atelier Terre", meta: "1.9M Views · Ceramic", art: "verdant" },
+      { name: "Komorebi Paris", meta: "4.2M Views · Reel", art: PINK_CARD_DESIGNS.blush },
+      { name: "Silk & Radiance", meta: "2.8M Views · Beauty", art: PINK_CARD_DESIGNS.rose },
+      { name: "Sovereign Muse", meta: "3.6M Views · Fashion", art: PINK_CARD_DESIGNS.petal },
+      { name: "Atelier Terre", meta: "1.9M Views · Ceramic", art: PINK_CARD_DESIGNS.velvet },
     ],
     items: [
       {
@@ -135,10 +174,10 @@ const COLLECTIONS: Record<
     art: "ember",
     seed: 11,
     files: [
-      { name: "Chroma Velour", meta: "38 Pages · Monograph", art: "dusk" },
-      { name: "L'Élixir Botanique", meta: "Packaging & Print", art: "verdant" },
-      { name: "Haute Bijoux", meta: "Jewelry Art Lookbook", art: "ember" },
-      { name: "Terracotta Minimal", meta: "Ceramic Still Study", art: "aurora" },
+      { name: "Chroma Velour", meta: "38 Pages · Monograph", art: PINK_CARD_DESIGNS.velvet },
+      { name: "L'Élixir Botanique", meta: "Packaging & Print", art: PINK_CARD_DESIGNS.blush },
+      { name: "Haute Bijoux", meta: "Jewelry Art Lookbook", art: PINK_CARD_DESIGNS.rose },
+      { name: "Terracotta Minimal", meta: "Ceramic Still Study", art: PINK_CARD_DESIGNS.petal },
     ],
     items: [
       {
@@ -186,10 +225,10 @@ const COLLECTIONS: Record<
     art: "verdant",
     seed: 19,
     files: [
-      { name: "Souverain Sanctuary", meta: "Digital Flagship · 74% Lift", art: "aurora" },
-      { name: "Nyx Aerospace", meta: "Experience Architecture", art: "glacier" },
-      { name: "Meta Growth Blueprint", meta: "Social Playbook · 3.5x", art: "verdant" },
-      { name: "Content Matrix '26", meta: "Editorial Grid Strategy", art: "ember" },
+      { name: "Souverain Sanctuary", meta: "Digital Flagship · 74% Lift", art: PINK_CARD_DESIGNS.rose },
+      { name: "Nyx Aerospace", meta: "Experience Architecture", art: PINK_CARD_DESIGNS.petal },
+      { name: "Meta Growth Blueprint", meta: "Social Playbook · 3.5x", art: PINK_CARD_DESIGNS.blush },
+      { name: "Content Matrix '26", meta: "Editorial Grid Strategy", art: PINK_CARD_DESIGNS.velvet },
     ],
     items: [
       {
@@ -232,10 +271,10 @@ const COLLECTIONS: Record<
     art: "ember",
     seed: 27,
     files: [
-      { name: "Maison Velvet", meta: "Visual Identity · Packaging", art: "ember" },
-      { name: "Rosewood Monograph", meta: "Typography & Print System", art: "dusk" },
-      { name: "Kanso Skincare", meta: "Bottle & Box Architecture", art: "verdant" },
-      { name: "Élan Fragrance", meta: "Art Direction · Launch", art: "aurora" },
+      { name: "Maison Velvet", meta: "Visual Identity · Packaging", art: PINK_CARD_DESIGNS.petal },
+      { name: "Rosewood Monograph", meta: "Typography & Print System", art: PINK_CARD_DESIGNS.velvet },
+      { name: "Kanso Skincare", meta: "Bottle & Box Architecture", art: PINK_CARD_DESIGNS.blush },
+      { name: "Élan Fragrance", meta: "Art Direction · Launch", art: PINK_CARD_DESIGNS.rose },
     ],
     items: [
       {
@@ -366,6 +405,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 else if (openFolder === "reels") setOpenFolder(null)
               }}
               files={COLLECTIONS.reels.files}
+              hideFileLabels
               onFileSelect={(_, idx) => handleFileClick("reels", idx)}
             />
 
@@ -403,6 +443,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 else if (openFolder === "lookbooks") setOpenFolder(null)
               }}
               files={COLLECTIONS.lookbooks.files}
+              hideFileLabels
               onFileSelect={(_, idx) => handleFileClick("lookbooks", idx)}
               menu={[
                 { label: "Open 3D Wheel", onSelect: () => handleFolderClick("lookbooks") },
@@ -444,6 +485,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 else if (openFolder === "strategy") setOpenFolder(null)
               }}
               files={COLLECTIONS.strategy.files}
+              hideFileLabels
               onFileSelect={(_, idx) => handleFileClick("strategy", idx)}
             />
 
@@ -481,6 +523,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 else if (openFolder === "identity") setOpenFolder(null)
               }}
               files={COLLECTIONS.identity.files}
+              hideFileLabels
               onFileSelect={(_, idx) => handleFileClick("identity", idx)}
               menu={[
                 { label: "Open 3D Wheel", onSelect: () => handleFolderClick("identity") },

@@ -95,6 +95,8 @@ export type GlassFolderProps = {
   onOpenChange?: (open: boolean) => void
   /** Called when a file is chosen while the folder is open. */
   onFileSelect?: (file: FolderFile, index: number) => void
+  /** Hide the text overlay on the inner file cards so only the artwork shows. */
+  hideFileLabels?: boolean
   /** Width in px. Everything else scales with it; the height is 0.96 × width. */
   width?: number
   /** Assemble itself the first time it scrolls into view. */
@@ -544,6 +546,7 @@ export default function GlassFolder({
   defaultOpen = false,
   onOpenChange,
   onFileSelect,
+  hideFileLabels = false,
   width = 340,
   appear = true,
   appearDelay = 0,
@@ -806,14 +809,17 @@ export default function GlassFolder({
                       <i style={{ width: "42%" }} />
                     </span>
                   )}
-                  <span className="gf-sheet-head">
-                    <span className="gf-sheet-name">{file.name}</span>
-                    {file.meta ? <span className="gf-sheet-meta">{file.meta}</span> : null}
-                  </span>
+                  {!hideFileLabels ? (
+                    <span className="gf-sheet-head">
+                      <span className="gf-sheet-name">{file.name}</span>
+                      {file.meta ? <span className="gf-sheet-meta">{file.meta}</span> : null}
+                    </span>
+                  ) : null}
                 </>
               )
               const common = {
                 className: "gf-sheet" + (picture ? " gf-sheet--art" : "") + (id === dropped ? " gf-sheet--drop" : ""),
+                "aria-label": hideFileLabels ? file.name : undefined,
                 style: {
                   "--gf-slot": slot,
                   "--gf-depth": visible.length - 1 - v,

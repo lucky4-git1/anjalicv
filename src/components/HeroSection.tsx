@@ -1,13 +1,9 @@
-import React, { Suspense, lazy, useEffect, useRef } from "react"
+import React, { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ContourBackground } from "./hero/ContourBackground"
 import { PollenParticles } from "./hero/PollenParticles"
 import { FlightFlower } from "./hero/FlightFlower"
-
-const HeroSideLilies = lazy(() =>
-  import("./hero/HeroSideLilies").then((m) => ({ default: m.HeroSideLilies }))
-)
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -177,11 +173,6 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
     >
       {/* ── LAYER 0: Topographic Contour Pattern (Full-Bleed Across Viewport) ── */}
       <ContourBackground />
-
-      {/* ── LAYER 5: WebGL Point-Line Lilies Entering from Left & Right ── */}
-      <Suspense fallback={null}>
-        <HeroSideLilies />
-      </Suspense>
 
       {/* ── LAYER 40: Pollen Particles ── */}
       <PollenParticles />

@@ -35,6 +35,11 @@ const KoiPondContactSection = lazy(() =>
     default: m.KoiPondContactSection,
   }))
 )
+const AboutSideLily = lazy(() =>
+  import("./AboutSideLily").then((m) => ({
+    default: m.AboutSideLily,
+  }))
+)
 
 export interface WorkSample {
   id: string
@@ -384,13 +389,13 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12 md:space-y-16">
 
         {/* ════════════════════════════════════════════════════════════════════
-            TWO-COLUMN ROW 1: ABOUT ME (LEFT) + SKILLS & EXPERTISE (RIGHT)
+            SECTION 2: ABOUT ME (100VH) + INTERACTIVE POINT-LINE LILY BESIDE TEXT
         ════════════════════════════════════════════════════════════════════ */}
-        <div id="about" className="min-h-[100dvh] flex items-center py-10 sm:py-16 scroll-mt-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch w-full">
+        <section id="about" className="min-h-[100dvh] flex items-center py-10 sm:py-14 scroll-mt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center w-full">
           
-          {/* PANEL 2: ABOUT ME + PROFILE (7 cols) — Dusty Rose & Ivory Editorial Panel */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#CB7885] text-[#211D1D] p-7 sm:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30">
+          {/* PANEL 2: ABOUT ME + PROFILE (8 cols) — Dusty Rose & Ivory Editorial Panel */}
+          <div className="lg:col-span-8 rounded-2xl bg-[#CB7885] text-[#211D1D] p-7 sm:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30">
             <div>
               <h2 className="text-4xl sm:text-6xl md:text-7xl font-serif font-bold text-[#893941] leading-none mb-6">
                 ABOUT ME
@@ -458,8 +463,20 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             </div>
           </div>
 
-          {/* PANEL 3: SKILLS & CREATIVE MATRIX (5 cols) — Pinteresty Cute Moodboard Panel */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#893941] text-[#F5F3EC] p-6 sm:p-8 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.25)] border border-[#CB7885]/20 relative overflow-hidden">
+          {/* RIGHT COLUMN: SINGLE WEBGL POINT-LINE LILY BESIDE ABOUT ME TEXT (4 cols) */}
+          <div className="lg:col-span-4 h-[340px] sm:h-[420px] lg:h-[540px] w-full relative flex items-center justify-center">
+            <Suspense fallback={null}>
+              <AboutSideLily />
+            </Suspense>
+          </div>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════════════════════════════
+            SECTION 2B: SKILLS & DISCIPLINES (BELOW ABOUT ME)
+        ════════════════════════════════════════════════════════════════════ */}
+        <section id="skills" className="min-h-[100dvh] flex items-center py-12 sm:py-16 scroll-mt-24">
+          <div className="w-full rounded-2xl bg-[#893941] text-[#F5F3EC] p-6 sm:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.25)] border border-[#CB7885]/20 relative overflow-hidden">
             {/* Soft decorative background glows */}
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#CB7885]/20 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#D4D994]/15 blur-3xl pointer-events-none" />
@@ -517,8 +534,8 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 ))}
               </div>
 
-              {/* Cute Cards Grid with Custom Scrollbar */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1 sm:pr-1.5 custom-cute-scrollbar">
+              {/* Cute Cards Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                 {filteredSkills.map((skill) => {
                   const Icon = skill.icon
                   const isLiked = likedSkills[skill.name]
@@ -606,8 +623,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
               <span className="text-[#D4D994]">100% Code & Craft</span>
             </div>
           </div>
-          </div>
-        </div>
+        </section>
 
 
         {/* ════════════════════════════════════════════════════════════════════

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react"
 
 const TAU = Math.PI * 2
 
-export const HeroSideLilies: React.FC = () => {
+export const AboutSideLily: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
@@ -22,12 +22,11 @@ export const HeroSideLilies: React.FC = () => {
 
     let destroyed = false
     let rafId = 0
-    let initTimer = 0
-    let isVisible = true
-    let isTabActive = !document.hidden
+    let isVisible = false
+    let hasEntered = false
+    let enterStart = 0
 
-    // Defer geometry build by 1 frame so Hero headline & FlightFlower paint first
-    initTimer = window.setTimeout(() => {
+    const initTimer = window.setTimeout(() => {
       if (destroyed) return
 
       const isMobile = window.innerWidth < 640
@@ -107,7 +106,7 @@ export const HeroSideLilies: React.FC = () => {
       }
 
       function petalSurface(o: any) {
-        const N = 100
+        const N = 110
         const R = new Float32Array(N + 1)
         const Zt = new Float32Array(N + 1)
         const PH = new Float32Array(N + 1)
@@ -198,7 +197,7 @@ export const HeroSideLilies: React.FC = () => {
         const S = petalSurface(o)
         const spots: number[][] = []
         if (mode !== "leaf") {
-          const spotCount = mode === "lily" ? 90 : 32
+          const spotCount = mode === "lily" ? 95 : 34
           for (let i = 0; i < spotCount; i++) {
             spots.push([
               0.07 + 0.62 * Math.pow(rand(), 1.25),
@@ -342,7 +341,7 @@ export const HeroSideLilies: React.FC = () => {
 
       function addStamens(fr: any, L: number) {
         const base = rnd(0, TAU)
-        const count = isMobile ? 160 : 280
+        const count = isMobile ? 180 : 320
         for (let i = 0; i < 7; i++) {
           const pist = i === 6
           const a = pist ? rnd(0, TAU) : base + (i * TAU) / 6 + rnd(-0.25, 0.25)
@@ -376,7 +375,7 @@ export const HeroSideLilies: React.FC = () => {
           const t0 = at(0.96)
           const ax = norm([tip[0] - t0[0], tip[1] - t0[1], tip[2] - t0[2]])
           const side = norm(cross(ax, [ca, sa, 0.3]))
-          const anthCount = pist ? 90 : isMobile ? 150 : 240
+          const anthCount = pist ? 90 : isMobile ? 160 : 260
           for (let k = 0; k < anthCount; k++) {
             const s = rnd(-1, 1)
             const th = rnd(0, TAU)
@@ -405,8 +404,8 @@ export const HeroSideLilies: React.FC = () => {
         const fr = frame(center, axis)
         const base = rnd(0, TAU)
         const droop = !!opts.wilt
-        const n = opts.n || (isMobile ? 2200 : 4200)
-        const hairN = droop ? (isMobile ? 120 : 220) : isMobile ? 200 : 380
+        const n = opts.n || (isMobile ? 2800 : 5200)
+        const hairN = droop ? (isMobile ? 140 : 260) : isMobile ? 240 : 420
         for (let k = 0; k < 2; k++) {
           for (let i = 0; i < 3; i++) {
             const az =
@@ -442,14 +441,14 @@ export const HeroSideLilies: React.FC = () => {
             ph: rnd(0, TAU),
           },
           "leaf",
-          isMobile ? 1200 : 2200,
-          isMobile ? 50 : 90
+          isMobile ? 1500 : 2600,
+          isMobile ? 60 : 100
         )
       }
 
       function addBud(center: number[], axis: number[], L: number) {
         const fr = frame(center, axis)
-        const nBud = isMobile ? 1600 : 3000
+        const nBud = isMobile ? 1800 : 3400
         for (let i = 0; i < nBud; i++) {
           const s = rand()
           const th = rnd(0, TAU)
@@ -500,7 +499,7 @@ export const HeroSideLilies: React.FC = () => {
       }
 
       function addStem(a: number[], ctrl: number[], b: number[], rad: number) {
-        const nStem = isMobile ? 900 : 1800
+        const nStem = isMobile ? 1000 : 2000
         for (let i = 0; i < nStem; i++) {
           const t = rand()
           const m = 1 - t
@@ -545,7 +544,7 @@ export const HeroSideLilies: React.FC = () => {
         addBud(bud.c, bud.a, bud.L)
         addLily(wilt.c, wilt.a, wilt.L, {
           wilt: true,
-          n: isMobile ? 1600 : 2800,
+          n: isMobile ? 1800 : 3200,
         })
         for (const f of F) addLily(f.c, f.a, f.L)
 
@@ -558,8 +557,8 @@ export const HeroSideLilies: React.FC = () => {
         })
         let made = 0
         let guard = 0
-        const maxConn = isMobile ? 1400 : 2600
-        while (made < maxConn && guard++ < 80000) {
+        const maxConn = isMobile ? 1600 : 3000
+        while (made < maxConn && guard++ < 90000) {
           const a = surfSamples[(rand() * surfSamples.length) | 0]
           const row = bins.get(Math.floor(a[1] / bh) + ((rand() * 3) | 0) - 1)
           if (!row) continue
@@ -567,7 +566,7 @@ export const HeroSideLilies: React.FC = () => {
           const dx = Math.abs(a[0] - b[0])
           if (dx < 0.25 || dx > 1.3) continue
           const z = Math.min(a[2], b[2]) - rnd(0.2, 0.5)
-          const col = [0.54, 0.22, 0.25] // burgundy-rose accent lines
+          const col = [0.54, 0.22, 0.25]
           put(CONN, [a[0], a[1], z], col, [0, 0, 0], rand(), 0)
           put(CONN, [b[0], b[1], z], col, [0, 0, 0], rand(), 0)
           made++
@@ -580,8 +579,7 @@ export const HeroSideLilies: React.FC = () => {
         attribute vec3 aPos, aCol, aVec;
         attribute vec2 aSF;
         uniform mat3 uR;
-        uniform vec2 uShift;
-        uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uMirror, uScale;
+        uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uScale;
         varying vec4 vC;
         vec3 flow(vec3 p, float t){
           return vec3(
@@ -592,19 +590,15 @@ export const HeroSideLilies: React.FC = () => {
         void main(){
           float s = aSF.x, tip = aSF.y;
           vec3 p = aPos;
-          p.x *= uMirror;
           p += 0.042 * flow(p, uT);
           p += 0.011 * flow(p*3.7 + 4.0, uT*1.9);
           vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
-          hv.x *= uMirror;
           p += tip * hv;
           vec3 q = (uR * p) * uScale;
-          q.x += uShift.x;
-          q.y += uShift.y;
           float w = 6.0 - q.z;
-          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.14)*uF, (-q.z*0.15 - uBias)*w, w);
+          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.22)*uF, (-q.z*0.15 - uBias)*w, w);
           gl_PointSize = uPs * 6.0 / w;
-          vC = vec4(aCol, uAlpha * (1.0 - 0.4*tip));
+          vC = vec4(aCol, uAlpha * (1.0 - 0.42*tip));
         }`
 
       const FS = `precision mediump float; varying vec4 vC; void main(){ gl_FragColor = vC; }`
@@ -628,7 +622,6 @@ export const HeroSideLilies: React.FC = () => {
       const U: Record<string, WebGLUniformLocation | null> = {}
       for (const n of [
         "uR",
-        "uShift",
         "uT",
         "uF",
         "uAsp",
@@ -636,7 +629,6 @@ export const HeroSideLilies: React.FC = () => {
         "uAlpha",
         "uBias",
         "uHair",
-        "uMirror",
         "uScale",
       ]) {
         U[n] = gl.getUniformLocation(prog, n)
@@ -667,8 +659,8 @@ export const HeroSideLilies: React.FC = () => {
       let H = 0
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-        W = canvas.clientWidth || window.innerWidth
-        H = canvas.clientHeight || window.innerHeight
+        W = canvas.clientWidth || 360
+        H = canvas.clientHeight || 480
         canvas.width = Math.round(W * dpr)
         canvas.height = Math.round(H * dpr)
         gl.viewport(0, 0, canvas.width, canvas.height)
@@ -678,82 +670,40 @@ export const HeroSideLilies: React.FC = () => {
 
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
       const onPointerMove = (e: PointerEvent) => {
-        if (!W || !H) return
-        mouse.tx = (e.clientX / W) * 2 - 1
-        mouse.ty = (e.clientY / H) * 2 - 1
+        const rect = canvas.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        mouse.tx = ((e.clientX - rect.left) / rect.width) * 2 - 1
+        mouse.ty = ((e.clientY - rect.top) / rect.height) * 2 - 1
       }
       if (window.matchMedia("(hover: hover)").matches) {
         window.addEventListener("pointermove", onPointerMove, { passive: true })
       }
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          isVisible = entry?.isIntersecting ?? true
-        },
-        { threshold: 0.02 }
-      )
-      observer.observe(canvas)
-
-      const onVisibility = () => {
-        isTabActive = !document.hidden
-      }
-      document.addEventListener("visibilitychange", onVisibility)
-
       let t = 0
-      let enterProgress = prefersReducedMotion ? 1 : 0
       let last = performance.now()
-      const startTime = last
-
-      const drawSpray = (
-        mirror: number,
-        shiftX: number,
-        shiftY: number,
-        scale: number,
-        revealAlpha: number
-      ) => {
-        gl.uniform1f(U.uMirror, mirror)
-        gl.uniform2f(U.uShift, shiftX, shiftY)
-        gl.uniform1f(U.uScale, scale)
-
-        gl.disable(gl.BLEND)
-        gl.depthMask(true)
-        gl.uniform1f(U.uAlpha, revealAlpha)
-        gl.uniform1f(U.uBias, 0)
-        bind(B.pts)
-        gl.drawArrays(gl.POINTS, 0, B.pts.n)
-
-        gl.enable(gl.BLEND)
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
-        gl.depthMask(false)
-        gl.uniform1f(U.uAlpha, 0.16 * revealAlpha)
-        bind(B.conn)
-        gl.drawArrays(gl.LINES, 0, B.conn.n)
-
-        gl.uniform1f(U.uAlpha, 0.55 * revealAlpha)
-        gl.uniform1f(U.uBias, 0.004)
-        bind(B.hair)
-        gl.drawArrays(gl.LINES, 0, B.hair.n)
-      }
 
       const render = (now: number) => {
         if (destroyed) return
+        if (!isVisible || document.hidden) {
+          rafId = 0
+          return
+        }
         rafId = requestAnimationFrame(render)
-        if (!isVisible || !isTabActive) return
 
         const dt = Math.min(0.05, (now - last) / 1000)
         last = now
         t += dt
 
-        if (enterProgress < 1) {
-          enterProgress = Math.min(1, (now - startTime) / 1450)
-        }
-        const easedEnter = 1 - Math.pow(1 - enterProgress, 3)
+        const enterRaw = prefersReducedMotion
+          ? 1
+          : Math.min(1, (now - enterStart) / 1300)
+        const easedEnter = 1 - Math.pow(1 - enterRaw, 3)
 
         mouse.x += (mouse.tx - mouse.x) * 0.05
         mouse.y += (mouse.ty - mouse.y) * 0.05
 
-        const ay = Math.sin(t * 0.23) * 0.1 + mouse.x * 0.18
-        const ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.1
+        const ay = Math.sin(t * 0.23) * 0.1 + mouse.x * 0.24
+        const ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.14
         const cy = Math.cos(ay)
         const sy = Math.sin(ay)
         const cx = Math.cos(ax)
@@ -761,12 +711,7 @@ export const HeroSideLilies: React.FC = () => {
         const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]
 
         const asp = canvas.width / Math.max(1, canvas.height)
-        const uF = Math.min(6 / 2.0, (6 * asp) / 1.8)
-        const edgeX = (6.0 * asp) / uF
-        const sprayScale = W < 640 ? 0.58 : W < 1024 ? 0.72 : 0.85
-        const targetX = edgeX * (W < 640 ? 0.92 : 0.84)
-        const startX = edgeX * 1.45
-        const curShiftX = startX + (targetX - startX) * easedEnter
+        const uF = Math.min(6 / 2.2, (6 * asp) / 2.0)
 
         gl.depthMask(true)
         gl.clearColor(0, 0, 0, 0)
@@ -780,14 +725,29 @@ export const HeroSideLilies: React.FC = () => {
         gl.uniform1f(U.uF, uF)
         gl.uniform1f(
           U.uPs,
-          Math.max(1.5, (Math.min(canvas.height, canvas.width * 1.2) / 900) * 2.4)
+          Math.max(1.5, (Math.min(canvas.height, canvas.width * 1.2) / 680) * 2.2)
         )
         gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55))
+        gl.uniform1f(U.uScale, 0.78 + 0.22 * easedEnter)
 
-        // Left lily spray entering from left edge
-        drawSpray(1.0, -curShiftX, -0.05, sprayScale, easedEnter)
-        // Right mirrored lily spray entering from right edge
-        drawSpray(-1.0, curShiftX, -0.1, sprayScale * 0.96, easedEnter)
+        gl.disable(gl.BLEND)
+        gl.depthMask(true)
+        gl.uniform1f(U.uAlpha, easedEnter)
+        gl.uniform1f(U.uBias, 0)
+        bind(B.pts)
+        gl.drawArrays(gl.POINTS, 0, B.pts.n)
+
+        gl.enable(gl.BLEND)
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+        gl.depthMask(false)
+        gl.uniform1f(U.uAlpha, 0.18 * easedEnter)
+        bind(B.conn)
+        gl.drawArrays(gl.LINES, 0, B.conn.n)
+
+        gl.uniform1f(U.uAlpha, 0.62 * easedEnter)
+        gl.uniform1f(U.uBias, 0.004)
+        bind(B.hair)
+        gl.drawArrays(gl.LINES, 0, B.hair.n)
 
         if (prefersReducedMotion) {
           cancelAnimationFrame(rafId)
@@ -795,16 +755,39 @@ export const HeroSideLilies: React.FC = () => {
         }
       }
 
-      rafId = requestAnimationFrame(render)
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry?.isIntersecting ?? true
+          if (isVisible) {
+            if (!hasEntered) {
+              hasEntered = true
+              enterStart = performance.now()
+            }
+            if (!rafId && !destroyed) {
+              last = performance.now()
+              rafId = requestAnimationFrame(render)
+            }
+          }
+        },
+        { threshold: 0.05 }
+      )
+      observer.observe(canvas)
 
-      // Store cleanup references on canvas dataset/closure
+      const onVisibility = () => {
+        if (!document.hidden && isVisible && !rafId && !destroyed) {
+          last = performance.now()
+          rafId = requestAnimationFrame(render)
+        }
+      }
+      document.addEventListener("visibilitychange", onVisibility)
+
       ;(canvas as any).__cleanup = () => {
         window.removeEventListener("resize", resize)
         window.removeEventListener("pointermove", onPointerMove)
         document.removeEventListener("visibilitychange", onVisibility)
         observer.disconnect()
       }
-    }, 30)
+    }, 40)
 
     return () => {
       destroyed = true
@@ -817,8 +800,7 @@ export const HeroSideLilies: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ zIndex: 5 }}
+      className="w-full h-full block pointer-events-none"
       aria-hidden="true"
     />
   )

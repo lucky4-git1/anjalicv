@@ -430,10 +430,10 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                         position: "absolute",
                         left: "50%",
                         top: "50%",
-                        width: "clamp(108px, 19vw, 290px)",
-                        height: "clamp(124px, 22vw, 330px)",
+                        width: "clamp(128px, 22vw, 336px)",
+                        height: "clamp(146px, 25vw, 384px)",
                         maxWidth: "none",
-                        transform: "translate(-50%, -50%) scale(0.25) rotate(-26deg)",
+                        transform: "translate(-50%, -50%) scale(0.24) rotate(-26deg)",
                         filter: "drop-shadow(0 12px 20px rgba(0, 0, 0, 0.12))",
                         opacity: flowerLanded ? 1 : 0,
                       }}

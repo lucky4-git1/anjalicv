@@ -234,8 +234,8 @@ export const FlightFlower: React.FC = () => {
       className="fixed top-0 left-0 pointer-events-none select-none"
       style={{
         zIndex: 35,
-        width: "clamp(108px, 19vw, 290px)",
-        height: "clamp(124px, 22vw, 330px)",
+        width: "clamp(128px, 22vw, 336px)",
+        height: "clamp(146px, 25vw, 384px)",
         willChange: "transform, opacity",
         filter: "drop-shadow(0 12px 20px rgba(0, 0, 0, 0.12))"
       }}

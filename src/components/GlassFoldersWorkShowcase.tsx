@@ -619,6 +619,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                       label={activeCollection.wheelLabel}
                       action="View"
                       activeIndex={wheelActiveIndex}
+                      className="bg-transparent text-[#211D1D]"
                       onItemSelect={(item) => {
                         if (onSelectProject) {
                           onSelectProject(item)

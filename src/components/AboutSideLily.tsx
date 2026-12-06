@@ -711,7 +711,9 @@ export const AboutSideLily: React.FC = () => {
         const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]
 
         const asp = canvas.width / Math.max(1, canvas.height)
-        const uF = Math.min(6 / 2.2, (6 * asp) / 2.0)
+        const isSmall = window.innerWidth < 1024
+        const uF = Math.min(6 / (isSmall ? 1.85 : 2.1), (6 * asp) / (isSmall ? 1.65 : 1.9))
+        const smallScaleBoost = window.innerWidth < 640 ? 1.24 : isSmall ? 1.12 : 1.04
 
         gl.depthMask(true)
         gl.clearColor(0, 0, 0, 0)
@@ -725,10 +727,13 @@ export const AboutSideLily: React.FC = () => {
         gl.uniform1f(U.uF, uF)
         gl.uniform1f(
           U.uPs,
-          Math.max(1.5, (Math.min(canvas.height, canvas.width * 1.2) / 680) * 2.2)
+          Math.max(
+            window.innerWidth < 640 ? 2.1 : 1.6,
+            (Math.min(canvas.height, canvas.width * 1.2) / 680) * (isSmall ? 2.6 : 2.25)
+          )
         )
         gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55))
-        gl.uniform1f(U.uScale, 0.78 + 0.22 * easedEnter)
+        gl.uniform1f(U.uScale, (0.78 + 0.22 * easedEnter) * smallScaleBoost)
 
         gl.disable(gl.BLEND)
         gl.depthMask(true)

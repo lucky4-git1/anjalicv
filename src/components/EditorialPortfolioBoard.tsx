@@ -389,16 +389,19 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12 md:space-y-16">
 
         {/* ════════════════════════════════════════════════════════════════════
-            SECTION 2: ABOUT ME (100VH) — PORTRAIT + TEXT + POINT-LINE LILY INSIDE CARD
+            SECTION 2: ABOUT ME (100VH) — 90% WIDTH CARD WITH PORTRAIT, TEXT & LILY
         ════════════════════════════════════════════════════════════════════ */}
-        <section id="about" className="min-h-[100dvh] flex items-center py-10 sm:py-14 scroll-mt-20">
-          {/* PANEL 2: ABOUT ME + PROFILE + LILY — Full-Width Dusty Rose Editorial Panel */}
+        <section
+          id="about"
+          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] min-h-[100dvh] flex items-center py-10 sm:py-14 scroll-mt-20"
+        >
+          {/* PANEL 2: ABOUT ME + PROFILE + LILY — 90% Width Dusty Rose Editorial Panel */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-2xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
+            className="w-full min-h-[76dvh] rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-12 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
           >
             <div>
               <motion.h2
@@ -406,20 +409,20 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#893941] leading-none mb-5 sm:mb-7"
+                className="text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#893941] leading-none mb-6 sm:mb-8 lg:mb-10"
               >
                 ABOUT ME
               </motion.h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-7 lg:gap-9 items-center">
                 {/* Portrait Image Frame — Target landing point for the traveling hero flower */}
                 <motion.div
                   id="about-portrait-card"
                   initial={{ opacity: 0, y: 22, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                  className={`relative md:col-span-4 lg:col-span-3 rounded-2xl border-2 transition-colors duration-700 bg-[#F5F3EC] shadow-md group max-w-[280px] sm:max-w-[300px] md:max-w-none w-full mx-auto will-change-transform ${
+                  className={`relative sm:col-span-5 lg:col-span-3 rounded-2xl border-2 transition-colors duration-700 bg-[#F5F3EC] shadow-md group max-w-[270px] sm:max-w-none w-full mx-auto will-change-transform ${
                     flowerLanded
                       ? "border-[#D4D994] shadow-[0_12px_40px_rgba(212,217,148,0.35)] ring-2 ring-[#D4D994]/40"
                       : "border-[#893941]/20 hover:border-[#D4D994]"
@@ -465,22 +468,22 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </motion.div>
 
                 {/* Personal Intro & Philosophy */}
-                <div className="md:col-span-5 lg:col-span-5 space-y-4 sm:space-y-5 font-serif text-[#211D1D]">
+                <div className="sm:col-span-7 lg:col-span-5 space-y-4 sm:space-y-5 font-serif text-[#211D1D] text-center sm:text-left">
                   <motion.p
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-xl sm:text-2xl md:text-[26px] font-normal italic text-[#893941] leading-[1.3] tracking-tight"
+                    className="text-xl sm:text-2xl lg:text-[28px] font-normal italic text-[#893941] leading-[1.3] tracking-tight"
                   >
                     {personal.bio}
                   </motion.p>
                   <motion.p
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-base sm:text-lg md:text-[19px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide"
+                    className="text-base sm:text-lg lg:text-[20px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide"
                   >
                     I craft viral Reels, aesthetic feeds, and data-driven growth strategies that elevate brand presence across Instagram, TikTok, and YouTube. Blending trend forecasting with creative direction, I produce captivating multi-platform content that drives genuine engagement and converts views into community.
                   </motion.p>
@@ -488,11 +491,11 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9, x: 24 }}
-                  whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="md:col-span-3 lg:col-span-4 h-[280px] sm:h-[340px] lg:h-[440px] w-full relative flex items-center justify-center"
+                  initial={{ opacity: 0, scale: 0.9, y: 16 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="sm:col-span-12 lg:col-span-4 h-[360px] sm:h-[400px] lg:h-[480px] w-full relative flex items-center justify-center"
                 >
                   <Suspense fallback={null}>
                     <AboutSideLily />

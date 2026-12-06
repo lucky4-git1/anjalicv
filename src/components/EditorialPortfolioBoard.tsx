@@ -395,17 +395,33 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center w-full">
           
           {/* PANEL 2: ABOUT ME + PROFILE (8 cols) — Dusty Rose & Ivory Editorial Panel */}
-          <div className="lg:col-span-8 rounded-2xl bg-[#CB7885] text-[#211D1D] p-7 sm:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-8 rounded-2xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
+          >
             <div>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-serif font-bold text-[#893941] leading-none mb-6">
+              <motion.h2
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#893941] leading-none mb-5 sm:mb-6"
+              >
                 ABOUT ME
-              </h2>
+              </motion.h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-7 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-7 items-center">
                 {/* Portrait Image Frame — Target landing point for the traveling hero flower */}
-                <div
+                <motion.div
                   id="about-portrait-card"
-                  className={`relative sm:col-span-5 rounded-2xl border-2 transition-all duration-700 bg-[#F5F3EC] shadow-md group max-w-[340px] sm:max-w-none w-full mx-auto ${
+                  initial={{ opacity: 0, y: 22, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                  className={`relative sm:col-span-5 rounded-2xl border-2 transition-colors duration-700 bg-[#F5F3EC] shadow-md group max-w-[300px] sm:max-w-none w-full mx-auto will-change-transform ${
                     flowerLanded
                       ? "border-[#D4D994] shadow-[0_12px_40px_rgba(212,217,148,0.35)] ring-2 ring-[#D4D994]/40"
                       : "border-[#893941]/20 hover:border-[#D4D994]"
@@ -448,20 +464,32 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                       </span>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Personal Intro & Philosophy */}
-                <div className="sm:col-span-7 space-y-5 font-serif text-[#211D1D]">
-                  <p className="text-2xl sm:text-3xl md:text-[28px] font-normal italic text-[#893941] leading-[1.3] tracking-tight">
+                <div className="sm:col-span-7 space-y-4 sm:space-y-5 font-serif text-[#211D1D]">
+                  <motion.p
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-xl sm:text-2xl md:text-[27px] font-normal italic text-[#893941] leading-[1.3] tracking-tight"
+                  >
                     {personal.bio}
-                  </p>
-                  <p className="text-lg sm:text-xl md:text-[21px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide">
+                  </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-base sm:text-lg md:text-[20px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide"
+                  >
                     I craft viral Reels, aesthetic feeds, and data-driven growth strategies that elevate brand presence across Instagram, TikTok, and YouTube. Blending trend forecasting with creative direction, I produce captivating multi-platform content that drives genuine engagement and converts views into community.
-                  </p>
+                  </motion.p>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT COLUMN: SINGLE WEBGL POINT-LINE LILY BESIDE ABOUT ME TEXT (4 cols) */}
           <div className="lg:col-span-4 h-[340px] sm:h-[420px] lg:h-[540px] w-full relative flex items-center justify-center">

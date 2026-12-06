@@ -81,6 +81,7 @@ const NIMBUS_CSS = `
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
   font-family:inherit;font-weight:500;font-size:13px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .25s,transform .2s}
+@media (max-width:440px){.nimbus-item{padding:0 10px;font-size:12px;gap:4px;height:32px}}
 .nimbus-item:hover,.nimbus-item[aria-current="page"]{color:var(--n-fg);font-weight:600}
 .nimbus-item:focus-visible{outline:2px solid #CB7885;outline-offset:2px}
 .nv-ico{position:relative;display:inline-flex;flex:none}

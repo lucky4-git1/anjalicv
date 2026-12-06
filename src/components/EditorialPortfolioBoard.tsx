@@ -27,7 +27,6 @@ const GlassFoldersWorkShowcase = lazy(() =>
   }))
 )
 const PhoneMockupBasic = lazy(() => import("./ui/phone-mockups-1"))
-const TumbleDeckDemo = lazy(() => import("./ui/tumble-deck-demo"))
 const KoiPondContactSection = lazy(() =>
   import("./KoiPondContactSection").then((m) => ({
     default: m.KoiPondContactSection,
@@ -567,11 +566,6 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
           {/* Archival Glass Folders & 3D Works Wheel Showcase */}
           <Suspense fallback={<div className="min-h-[100dvh] bg-[rgb(137,57,65)]" />}>
             <GlassFoldersWorkShowcase onSelectProject={handleShowcaseSelect} />
-          </Suspense>
-
-          {/* 3D Scroll-Driven Tumble Deck Showcase */}
-          <Suspense fallback={<div className="h-[100dvh] bg-[#F9EAE6]" />}>
-            <TumbleDeckDemo />
           </Suspense>
         </section>
 

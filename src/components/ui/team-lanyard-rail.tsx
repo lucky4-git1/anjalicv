@@ -465,7 +465,7 @@ export function TeamLanyardRail({
       const desktopCap = width >= 1200 ? maxCardWidth : width >= 1024 ? Math.round(maxCardWidth * 0.9) : MAX_W;
       const railW = Math.min(desktopCap, (width - 32) / (n * RAIL_PITCH_MIN + 0.35));
       const carousel = railW < MIN_RAIL_W;
-      const W = Math.round((carousel ? clamp(width * 0.44, 152, 200) : railW) * 4) / 4;
+      const W = Math.round((carousel ? clamp(width * 0.36, 128, 160) : railW) * 4) / 4;
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && old.W === W ? old : { width, W, carousel }));
     };
     measure(stage.clientWidth);

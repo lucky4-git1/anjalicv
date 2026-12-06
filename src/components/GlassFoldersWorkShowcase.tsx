@@ -263,7 +263,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
   }
 
   return (
-    <div className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] bg-[#211D1D] text-[#F5F3EC] min-h-[100dvh] flex flex-col justify-center py-16 sm:py-24 overflow-hidden">
+    <div className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] bg-[rgb(137,57,65)] text-[#F5F3EC] min-h-[100dvh] flex flex-col justify-center py-16 sm:py-24 overflow-hidden">
       {/* ── FULL-BLEED DOTTED MATRIX DESK PATTERN (EDGE TO EDGE) ── */}
       <div
         aria-hidden="true"
@@ -275,8 +275,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
       />
 
       {/* Decorative ambient lighting */}
-      <div className="absolute top-1/4 -right-32 w-96 h-96 rounded-full bg-[#893941]/30 blur-[64px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-32 w-96 h-96 rounded-full bg-[#CB7885]/20 blur-[64px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-96 h-96 rounded-full bg-[#5A1E26]/40 blur-[64px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-32 w-96 h-96 rounded-full bg-[#CB7885]/25 blur-[64px] pointer-events-none" />
 
       {/* ── CENTERED EDITORIAL CONTAINER ── */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">

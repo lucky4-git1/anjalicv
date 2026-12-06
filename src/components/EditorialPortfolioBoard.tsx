@@ -665,7 +665,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
           </div>
 
           {/* Archival Glass Folders & 3D Works Wheel Showcase */}
-          <Suspense fallback={<div className="min-h-[100dvh] bg-[#211D1D]" />}>
+          <Suspense fallback={<div className="min-h-[100dvh] bg-[rgb(137,57,65)]" />}>
             <GlassFoldersWorkShowcase onSelectProject={handleShowcaseSelect} />
           </Suspense>
 

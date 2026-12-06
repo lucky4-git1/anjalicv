@@ -283,6 +283,17 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
   const [selectedSample, setSelectedSample] = useState<WorkSample | null>(null)
   const [copied, setCopied] = useState(false)
   const [flowerLanded, setFlowerLanded] = useState(false)
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)")
+    const onChange = () => setIsDesktop(mq.matches)
+    onChange()
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
 
   useEffect(() => {
     const onFlowerLanded = () => setFlowerLanded(true)
@@ -496,12 +507,14 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                   </motion.p>
                 </div>
 
-                {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text */}
-                <div className="sm:col-span-12 lg:col-span-4 h-[300px] sm:h-[340px] lg:h-[380px] w-full relative flex items-center justify-center">
-                  <Suspense fallback={null}>
-                    <AboutSideLily />
-                  </Suspense>
-                </div>
+                {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text (desktop only) */}
+                {isDesktop && (
+                  <div className="hidden lg:flex lg:col-span-4 h-[380px] w-full relative items-center justify-center">
+                    <Suspense fallback={null}>
+                      <AboutSideLily />
+                    </Suspense>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

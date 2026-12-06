@@ -27,6 +27,7 @@ const GlassFoldersWorkShowcase = lazy(() =>
   }))
 )
 const PhoneMockupBasic = lazy(() => import("./ui/phone-mockups-1"))
+const RotatingPhonesShowcase = lazy(() => import("./RotatingPhonesShowcase"))
 const KoiPondContactSection = lazy(() =>
   import("./KoiPondContactSection").then((m) => ({
     default: m.KoiPondContactSection,
@@ -566,6 +567,11 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
           {/* Archival Glass Folders & 3D Works Wheel Showcase */}
           <Suspense fallback={<div className="min-h-[100dvh] bg-[rgb(137,57,65)]" />}>
             <GlassFoldersWorkShowcase onSelectProject={handleShowcaseSelect} />
+          </Suspense>
+
+          {/* 3 Rotating Phones Showcase */}
+          <Suspense fallback={<div className="min-h-[100dvh] bg-[#F9EAE6]" />}>
+            <RotatingPhonesShowcase />
           </Suspense>
         </section>
 

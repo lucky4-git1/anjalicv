@@ -14,7 +14,7 @@ interface Iphone15ProProps extends React.SVGProps<SVGSVGElement> {
   alt?: string;
 }
 
-const Iphone15Pro: React.FC<Iphone15ProProps> = ({
+export const Iphone15Pro: React.FC<Iphone15ProProps> = ({
   width = "100%",
   height,
   src,

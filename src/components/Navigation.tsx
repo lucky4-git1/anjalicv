@@ -89,13 +89,13 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   return (
     <header className="fixed top-4 sm:top-5 inset-x-0 z-[70] pointer-events-none px-3 sm:px-6">
-      <div className="max-w-7xl mx-auto relative flex items-center justify-end sm:justify-center min-h-[42px]">
-        {/* Left Action Controls — Visible above Hero, fades out smoothly on scroll */}
+      <div className="max-w-7xl mx-auto relative flex items-center justify-start sm:justify-center min-h-[42px]">
+        {/* Right Action Controls — Visible above Hero, fades out smoothly on scroll */}
         <div
-          className={`absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 sm:gap-2 transition-all duration-300 ease-out ${
+          className={`absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 sm:gap-2 transition-all duration-300 ease-out ${
             isAboveHero
               ? "opacity-100 translate-x-0 pointer-events-auto"
-              : "opacity-0 -translate-x-2 pointer-events-none"
+              : "opacity-0 translate-x-2 pointer-events-none"
           }`}
           aria-hidden={!isAboveHero}
         >

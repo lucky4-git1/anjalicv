@@ -56,13 +56,15 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   flipped?: number | null;
   onFlippedChange?: (index: number | null) => void;
   labels?: TeamLanyardRailLabels;
+  /** Maximum badge width (px) on wide desktop viewports. @default 124 */
+  maxCardWidth?: number;
 }
 
 const RATIO = 96 / 62;
 const MAX_W = 124;
 const MIN_RAIL_W = 100;
 const EM = 11.2;
-const RAIL_PITCH_MIN = 1.16;
+const RAIL_PITCH_MIN = 1.09;
 const RAIL_PITCH_MAX = 1.62;
 const CAROUSEL_PITCH = 1.2;
 const GAP = 0.07;
@@ -391,6 +393,7 @@ export function TeamLanyardRail({
   flipped: flippedProp,
   onFlippedChange,
   labels = DEFAULT_LABELS,
+  maxCardWidth = MAX_W,
   className,
   ...rest
 }: TeamLanyardRailProps) {
@@ -459,7 +462,8 @@ export function TeamLanyardRail({
     if (!stage) return;
     const measure = (width: number) => {
       const n = Math.max(1, live.current.count);
-      const railW = Math.min(MAX_W, (width - 40) / (n * RAIL_PITCH_MIN + 0.4));
+      const desktopCap = width >= 1200 ? maxCardWidth : width >= 1024 ? Math.round(maxCardWidth * 0.9) : MAX_W;
+      const railW = Math.min(desktopCap, (width - 32) / (n * RAIL_PITCH_MIN + 0.35));
       const carousel = railW < MIN_RAIL_W;
       const W = Math.round((carousel ? clamp(width * 0.3, 96, 118) : railW) * 4) / 4;
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && old.W === W ? old : { width, W, carousel }));
@@ -468,7 +472,7 @@ export function TeamLanyardRail({
     const observer = new ResizeObserver((entries) => { const box = entries[0]; if (box) measure(box.contentRect.width); });
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [count]);
+  }, [count, maxCardWidth]);
 
   const paint = React.useCallback((i: number) => {
     const s = sim.current;

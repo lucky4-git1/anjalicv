@@ -130,7 +130,7 @@ export const SkillsLanyardSection: React.FC<SkillsLanyardSectionProps> = ({
           --color-muted-foreground: #5E6623;
         }
       `}</style>
-      <div className="w-full max-w-7xl mx-auto">
+      <div className="w-full max-w-[1540px] mx-auto px-2 sm:px-4">
         <TeamLanyardRail
           items={SKILLS_LANYARD_ITEMS}
           eyebrow="Creative Arsenal • Interactive Wall"
@@ -138,6 +138,7 @@ export const SkillsLanyardSection: React.FC<SkillsLanyardSectionProps> = ({
           caption="Brush along the rail to inspect a skill, pull a badge down, or click to flip it."
           autoplay={true}
           interval={3000}
+          maxCardWidth={164}
           labels={{
             flip: "Click or press Enter to flip skill badge",
             back: "Click again or press Esc to turn it back",

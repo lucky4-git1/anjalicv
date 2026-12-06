@@ -33,18 +33,16 @@ export const FlightFlower: React.FC = () => {
     }
 
     // ScrollTrigger to scrub flight progress 1:1 with scroll (zero overshoot lag)
+    let wasLanded = false
     const trigger = ScrollTrigger.create({
       trigger: "#hero",
       start: "top top",
       endTrigger: "#portrait-flower-anchor",
-      end: "center 42%",
+      end: "center 62%",
       scrub: true,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         flight.p = self.progress
-        if (self.progress >= 0.88) {
-          window.dispatchEvent(new CustomEvent("flower-landed"))
-        }
       }
     })
 
@@ -96,8 +94,17 @@ export const FlightFlower: React.FC = () => {
       if (!heroAnchor || !portraitAnchor) return
 
       const portRect = portraitAnchor.getBoundingClientRect()
-      // Lock cleanly onto the portrait photo once it reaches the upper-middle viewport
-      const effectiveP = portRect.top <= window.innerHeight * 0.42 ? 1 : p
+      // Lock cleanly onto the portrait photo as soon as it enters the upper 62% of viewport
+      const effectiveP =
+        p >= 0.96 || portRect.top <= window.innerHeight * 0.62 ? 1 : p
+
+      if (effectiveP >= 1 && !wasLanded) {
+        wasLanded = true
+        window.dispatchEvent(new CustomEvent("flower-landed"))
+      } else if (effectiveP < 1 && wasLanded) {
+        wasLanded = false
+        window.dispatchEvent(new CustomEvent("flower-unlanded"))
+      }
 
       // Smooth pointer parallax falloff
       mousePos.currentX += (mousePos.targetX - mousePos.currentX) * 0.1
@@ -109,7 +116,8 @@ export const FlightFlower: React.FC = () => {
       lastMX = mousePos.currentX
       lastMY = mousePos.currentY
 
-      if (effectiveP >= 1 && portRect.bottom <= 0) {
+      // When docked, hide the fixed flight layer so the DOM-locked portrait flower takes over with zero scroll drift
+      if (effectiveP >= 1) {
         container.style.opacity = "0"
         container.style.visibility = "hidden"
         return

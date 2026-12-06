@@ -383,7 +383,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
         ════════════════════════════════════════════════════════════════════ */}
         <section
           id="about"
-          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] flex items-center py-4 sm:py-6 scroll-mt-20"
+          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] flex items-center py-3 sm:py-4 scroll-mt-20"
         >
           {/* PANEL 2: ABOUT ME + PROFILE + LILY — 90% Width Dusty Rose Editorial Panel */}
           <motion.div
@@ -391,7 +391,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-6 lg:p-8 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
+            className="w-full rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-4 sm:p-6 lg:p-7 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
           >
             <div>
               <motion.h2
@@ -399,12 +399,12 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="text-center text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-[#893941] leading-none mb-4 sm:mb-5"
+                className="text-center text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#893941] leading-none mb-3 sm:mb-4"
               >
                 ABOUT ME
               </motion.h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-7 lg:gap-9 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
                 {/* Portrait Image Frame — Target landing point for the traveling hero flower */}
                 <motion.div
                   id="about-portrait-card"
@@ -412,18 +412,35 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                  className={`relative sm:col-span-5 lg:col-span-3 rounded-2xl border-2 transition-colors duration-700 bg-[#F5F3EC] shadow-md group max-w-[270px] sm:max-w-none w-full mx-auto will-change-transform ${
+                  className={`relative sm:col-span-5 lg:col-span-3 rounded-2xl border-2 transition-colors duration-700 bg-[#F5F3EC] shadow-md group max-w-[190px] sm:max-w-[215px] lg:max-w-[235px] w-full mx-auto will-change-transform ${
                     flowerLanded
                       ? "border-[#D4D994] shadow-[0_12px_40px_rgba(212,217,148,0.35)] ring-2 ring-[#D4D994]/40"
                       : "border-[#893941]/20 hover:border-[#D4D994]"
                   }`}
                 >
-                  {/* Landing anchor for the traveling flower */}
+                  {/* Landing anchor & physically locked docked flower on top-right of portrait */}
                   <div
                     id="portrait-flower-anchor"
                     className="absolute -top-3 -right-3 w-6 h-6 pointer-events-none z-30"
                     aria-hidden="true"
-                  />
+                  >
+                    <img
+                      src="/assets/lily/lily-full.png"
+                      alt=""
+                      className="pointer-events-none select-none object-contain transition-opacity duration-150"
+                      style={{
+                        position: "absolute",
+                        left: "50%",
+                        top: "50%",
+                        width: "clamp(108px, 19vw, 290px)",
+                        height: "clamp(124px, 22vw, 330px)",
+                        maxWidth: "none",
+                        transform: "translate(-50%, -50%) scale(0.25) rotate(-26deg)",
+                        filter: "drop-shadow(0 12px 20px rgba(0, 0, 0, 0.12))",
+                        opacity: flowerLanded ? 1 : 0,
+                      }}
+                    />
+                  </div>
                   <div className="rounded-2xl overflow-hidden relative">
                     <img
                       id="about-portrait-img"
@@ -433,7 +450,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                       // @ts-expect-error - fetchpriority is valid HTML attribute
                       fetchpriority="high"
                       decoding="async"
-                      className={`w-full aspect-[2/3] object-cover object-top transition-all duration-1000 ease-out ${
+                      className={`w-full aspect-[3/4] object-cover object-top transition-all duration-1000 ease-out ${
                         flowerLanded
                           ? "grayscale-0 contrast-100 saturate-105 scale-[1.01]"
                           : "grayscale contrast-115 hover:grayscale-0"
@@ -482,7 +499,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </div>
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text */}
-                <div className="sm:col-span-12 lg:col-span-4 h-[280px] sm:h-[320px] lg:h-[360px] w-full relative flex items-center justify-center">
+                <div className="sm:col-span-12 lg:col-span-4 h-[270px] sm:h-[310px] lg:h-[340px] w-full relative flex items-center justify-center">
                   <Suspense fallback={null}>
                     <AboutSideLily />
                   </Suspense>

@@ -285,19 +285,16 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
   const [flowerLanded, setFlowerLanded] = useState(false)
 
   useEffect(() => {
-    const onFlowerLanded = () => {
-      setFlowerLanded(true)
-    }
+    const onFlowerLanded = () => setFlowerLanded(true)
+    const onFlowerUnlanded = () => setFlowerLanded(false)
     window.addEventListener("flower-landed", onFlowerLanded)
+    window.addEventListener("flower-unlanded", onFlowerUnlanded)
 
     const handleScroll = () => {
       const anchor = document.getElementById("portrait-flower-anchor")
       if (anchor) {
         const rect = anchor.getBoundingClientRect()
-        // When portrait anchor reaches viewport upper-center (flower lands)
-        if (rect.top <= window.innerHeight * 0.58) {
-          setFlowerLanded(true)
-        }
+        setFlowerLanded(rect.top <= window.innerHeight * 0.62)
       }
     }
 
@@ -306,6 +303,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
 
     return () => {
       window.removeEventListener("flower-landed", onFlowerLanded)
+      window.removeEventListener("flower-unlanded", onFlowerUnlanded)
       window.removeEventListener("scroll", handleScroll)
     }
   }, [])

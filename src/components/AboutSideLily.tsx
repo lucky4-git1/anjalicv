@@ -26,7 +26,7 @@ export const AboutSideLily: React.FC = () => {
     let hasEntered = false
     let enterStart = 0
 
-    const initTimer = window.setTimeout(() => {
+    const initScene = () => {
       if (destroyed) return
 
       const isMobile = window.innerWidth < 640
@@ -696,8 +696,8 @@ export const AboutSideLily: React.FC = () => {
 
         const enterRaw = prefersReducedMotion
           ? 1
-          : Math.min(1, (now - enterStart) / 1300)
-        const easedEnter = 1 - Math.pow(1 - enterRaw, 3)
+          : Math.min(1, (now - enterStart) / 1650)
+        const easedEnter = 1 - Math.pow(1 - enterRaw, 4)
 
         mouse.x += (mouse.tx - mouse.x) * 0.05
         mouse.y += (mouse.ty - mouse.y) * 0.05
@@ -733,7 +733,7 @@ export const AboutSideLily: React.FC = () => {
           )
         )
         gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55))
-        gl.uniform1f(U.uScale, (0.78 + 0.22 * easedEnter) * smallScaleBoost)
+        gl.uniform1f(U.uScale, (0.85 + 0.15 * easedEnter) * smallScaleBoost)
 
         gl.disable(gl.BLEND)
         gl.depthMask(true)
@@ -792,11 +792,26 @@ export const AboutSideLily: React.FC = () => {
         document.removeEventListener("visibilitychange", onVisibility)
         observer.disconnect()
       }
-    }, 40)
+    }
+
+    const rIC = (window as any).requestIdleCallback as
+      | ((cb: () => void, opts?: { timeout: number }) => number)
+      | undefined
+    const cIC = (window as any).cancelIdleCallback as
+      | ((id: number) => void)
+      | undefined
+    let idleId = 0
+    let fallbackTimer = 0
+    if (rIC) {
+      idleId = rIC(initScene, { timeout: 220 })
+    } else {
+      fallbackTimer = window.setTimeout(initScene, 60)
+    }
 
     return () => {
       destroyed = true
-      window.clearTimeout(initTimer)
+      if (idleId && cIC) cIC(idleId)
+      if (fallbackTimer) window.clearTimeout(fallbackTimer)
       if (rafId) cancelAnimationFrame(rafId)
       if ((canvas as any).__cleanup) (canvas as any).__cleanup()
     }

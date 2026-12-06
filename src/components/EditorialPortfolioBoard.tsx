@@ -19,10 +19,8 @@ import {
 } from "lucide-react"
 import confetti from "canvas-confetti"
 import { PORTFOLIO_DATA } from "../data/portfolioData"
-import type { CardItem } from "./ui/card-fan-carousel"
 import type { WorksWheelItem } from "./ui/works-wheel"
 
-const SocialCards = lazy(() => import("./ui/card-fan-carousel"))
 const GlassFoldersWorkShowcase = lazy(() =>
   import("./GlassFoldersWorkShowcase").then((m) => ({
     default: m.GlassFoldersWorkShowcase,
@@ -103,19 +101,6 @@ export const WORK_SAMPLES: WorkSample[] = [
     description: "Close-up cinematic beauty monologues and fluid camera movement authoring bespoke brand personality across TikTok and Instagram Reels.",
     tags: ["Campaign Direction", "Talent Casting", "Motion Editorial"]
   }
-]
-
-export const CAMPAIGN_FAN_CARDS: CardItem[] = [
-  { imgUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80", alt: "Silk skincare ritual" },
-  { imgUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", alt: "Haute jewelry styling" },
-  { imgUrl: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80", alt: "Artisanal stoneware ceramics" },
-  { imgUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80", alt: "Editorial portrait monograph" },
-  { imgUrl: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80", alt: "Botanical bloom roses" },
-  { imgUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80", alt: "Spatial minimalist architecture" },
-  { imgUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80", alt: "Organic cosmetic aesthetics" },
-  { imgUrl: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80", alt: "Champagne couture silk" },
-  { imgUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80", alt: "Editorial typography monograph" },
-  { imgUrl: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80", alt: "Terracotta ceramic craft" },
 ]
 
 interface CuteSkill {
@@ -393,7 +378,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
         ════════════════════════════════════════════════════════════════════ */}
         <section
           id="about"
-          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] min-h-[100dvh] flex items-center py-10 sm:py-14 scroll-mt-20"
+          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] min-h-[100dvh] flex items-center py-8 sm:py-10 scroll-mt-20"
         >
           {/* PANEL 2: ABOUT ME + PROFILE + LILY — 90% Width Dusty Rose Editorial Panel */}
           <motion.div
@@ -401,7 +386,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full min-h-[76dvh] rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-12 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
+            className="w-full min-h-[calc(100dvh-5rem)] rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-12 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
           >
             <div>
               <motion.h2
@@ -440,6 +425,8 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                       src="/assets/anjali-rajput.png"
                       alt="Anjali Rajput — Social Media Manager"
                       loading="eager"
+                      // @ts-expect-error - fetchpriority is valid HTML attribute
+                      fetchpriority="high"
                       decoding="async"
                       className={`w-full aspect-[2/3] object-cover object-top transition-all duration-1000 ease-out ${
                         flowerLanded
@@ -490,17 +477,11 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </div>
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9, y: 16 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="sm:col-span-12 lg:col-span-4 h-[360px] sm:h-[400px] lg:h-[480px] w-full relative flex items-center justify-center"
-                >
+                <div className="sm:col-span-12 lg:col-span-4 h-[360px] sm:h-[400px] lg:h-[480px] w-full relative flex items-center justify-center">
                   <Suspense fallback={null}>
                     <AboutSideLily />
                   </Suspense>
-                </motion.div>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -694,24 +675,6 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
               <PhoneMockupBasic />
             </Suspense>
           </div>
-          </div>
-
-          {/* ── CARD FAN CAROUSEL: EDITORIAL CAMPAIGN ARCHIVE ── */}
-          <div className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] bg-[#893941] text-[#F5F3EC] min-h-[100dvh] py-12 sm:py-16 flex flex-col justify-center items-center overflow-x-clip">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col items-center">
-              <div className="text-center mb-4 sm:mb-5 max-w-2xl mx-auto">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#FFFEFA] font-normal tracking-wide">
-                  Visual Archives & Editorial Stills
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-[#D4D994] mt-1.5 leading-relaxed">
-                  Hover or cycle cards to explore the dynamic deck • Interactive GSAP fan physics
-                </p>
-              </div>
-
-              <Suspense fallback={<div className="h-[23rem] w-full" />}>
-                <SocialCards cards={CAMPAIGN_FAN_CARDS} />
-              </Suspense>
-            </div>
           </div>
 
           {/* Archival Glass Folders & 3D Works Wheel Showcase */}

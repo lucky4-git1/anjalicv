@@ -509,7 +509,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text (desktop only) */}
                 {isDesktop && (
-                  <div className="hidden lg:flex lg:col-span-4 h-[380px] w-full relative items-center justify-center">
+                  <div className="hidden lg:flex lg:col-span-4 h-[430px] w-full relative items-center justify-center">
                     <Suspense fallback={null}>
                       <AboutSideLily />
                     </Suspense>

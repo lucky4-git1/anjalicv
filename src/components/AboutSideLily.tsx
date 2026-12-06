@@ -712,8 +712,8 @@ export const AboutSideLily: React.FC = () => {
 
         const asp = canvas.width / Math.max(1, canvas.height)
         const isSmall = window.innerWidth < 1024
-        const uF = Math.min(6 / 2.38, (6 * asp) / (isSmall ? 1.85 : 1.98))
-        const scaleFactor = window.innerWidth < 640 ? 1.08 : isSmall ? 1.06 : 1.05
+        const uF = Math.min(6 / (isSmall ? 2.38 : 2.22), (6 * asp) / (isSmall ? 1.85 : 1.84))
+        const scaleFactor = window.innerWidth < 640 ? 1.08 : isSmall ? 1.06 : 1.12
 
         gl.depthMask(true)
         gl.clearColor(0, 0, 0, 0)

@@ -520,34 +520,34 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="fixed inset-0 z-[999999] w-screen h-screen bg-[#141112] text-[#F5F3EC] flex flex-col overflow-hidden"
+                className="fixed inset-0 z-[999999] w-screen h-screen bg-[#F9EAE6] text-[#211D1D] flex flex-col overflow-hidden"
               >
                 {/* Full-bleed dotted desk pattern */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-[0.20]"
+                  className="pointer-events-none absolute inset-0 opacity-[0.14]"
                   style={{
-                    backgroundImage: "radial-gradient(#D4D994 1.3px, transparent 1.5px)",
+                    backgroundImage: "radial-gradient(#893941 1.25px, transparent 1.45px)",
                     backgroundSize: "22px 22px",
                   }}
                 />
 
                 {/* Ambient glow */}
-                <div className="absolute top-1/3 -right-36 w-[36rem] h-[36rem] rounded-full bg-[#893941]/35 blur-[160px] pointer-events-none" />
-                <div className="absolute bottom-1/3 -left-36 w-[36rem] h-[36rem] rounded-full bg-[#CB7885]/25 blur-[160px] pointer-events-none" />
+                <div className="absolute top-1/3 -right-36 w-[36rem] h-[36rem] rounded-full bg-[#CB7885]/20 blur-[160px] pointer-events-none" />
+                <div className="absolute bottom-1/3 -left-36 w-[36rem] h-[36rem] rounded-full bg-[#D4D994]/25 blur-[160px] pointer-events-none" />
 
                 {/* ── SLEEK FULLY RESPONSIVE MODAL NAVBAR WITH LIQUID BUTTONS ── */}
-                <header className="relative z-30 px-3 sm:px-8 py-2.5 sm:py-3.5 border-b border-white/10 bg-[#161213]/90 backdrop-blur-2xl flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4 shadow-[0_10px_35px_rgba(0,0,0,0.6)] shrink-0">
+                <header className="relative z-30 px-3 sm:px-8 py-2.5 sm:py-3.5 border-b border-[#893941]/15 bg-[#F9EAE6]/90 backdrop-blur-2xl flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4 shadow-[0_10px_30px_rgba(137,57,65,0.08)] shrink-0">
                   <div className="flex items-center justify-between w-full md:w-auto gap-3">
                     <div className="flex items-center gap-2 sm:gap-3">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D4D994] px-2.5 py-1 rounded-full bg-[#D4D994]/10 border border-[#D4D994]/30 font-semibold hidden sm:inline-block">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#893941] px-2.5 py-1 rounded-full bg-[#CB7885]/15 border border-[#893941]/25 font-semibold hidden sm:inline-block">
                         Archive
                       </span>
                       <div>
-                        <h3 className="font-serif text-sm sm:text-base md:text-lg font-medium text-[#FFFEFA] tracking-wide leading-tight">
-                          Active Drum: <span className="text-[#D4D994]">{activeCollection.name}</span>
+                        <h3 className="font-serif text-sm sm:text-base md:text-lg font-medium text-[#211D1D] tracking-wide leading-tight">
+                          Active Drum: <span className="text-[#893941]">{activeCollection.name}</span>
                         </h3>
-                        <p className="font-sans text-[10px] sm:text-xs text-zinc-400 mt-0.5">
+                        <p className="font-sans text-[10px] sm:text-xs text-[#5A4246] mt-0.5">
                           {activeCollection.items.length} Curated Works • Drag or scroll drum wheel
                         </p>
                       </div>
@@ -569,7 +569,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                   </div>
 
                   {/* Center: Liquid Glass Button Navigation Bar */}
-                  <nav className="flex items-center gap-1 sm:gap-2.5 p-1 rounded-full bg-black/40 border border-white/10 backdrop-blur-md shadow-inner overflow-x-auto max-w-full">
+                  <nav className="flex items-center gap-1 sm:gap-2.5 p-1 rounded-full bg-[#893941]/10 border border-[#893941]/15 backdrop-blur-md shadow-inner overflow-x-auto max-w-full">
                     {(["reels", "lookbooks", "strategy", "identity"] as const).map((key) => {
                       const col = COLLECTIONS[key]
                       const isActive = activeTab === key
@@ -584,8 +584,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                           }}
                           className={`rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                             isActive
-                              ? "text-[#D4D994] font-bold shadow-[0_0_20px_rgba(212,217,148,0.35)] border border-[#D4D994]/60 bg-[#D4D994]/15 scale-[1.02]"
-                              : "text-zinc-300 hover:text-white border border-white/10 hover:bg-white/5"
+                              ? "text-[#FFFEFA] font-bold shadow-[0_4px_16px_rgba(137,57,65,0.28)] border border-[#893941] bg-[#893941] scale-[1.02]"
+                              : "text-[#4A2529] hover:text-[#211D1D] border border-[#893941]/15 hover:bg-[#CB7885]/15"
                           }`}
                         >
                           <span>{col.wheelLabel}</span>
@@ -600,7 +600,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                       size="sm"
                       variant="destructive"
                       onClick={() => setIsModalOpen(false)}
-                      className="rounded-full px-4 sm:px-6 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-[0_4px_25px_rgba(220,38,38,0.7)] hover:shadow-[0_6px_35px_rgba(220,38,38,0.9)] border-2 border-red-300/80 cursor-pointer flex items-center gap-2 active:scale-95 transition-all"
+                      className="rounded-full px-4 sm:px-6 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-[0_4px_25px_rgba(220,38,38,0.45)] hover:shadow-[0_6px_30px_rgba(220,38,38,0.65)] border-2 border-red-300/80 cursor-pointer flex items-center gap-2 active:scale-95 transition-all"
                       aria-label="Close Full Screen 3D Drum"
                     >
                       <X className="w-4 h-4 stroke-[2.5]" />
@@ -611,8 +611,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
                 </header>
 
                 {/* 3D Works Wheel Stage — Fills the entire rest of the screen */}
-                <div className="relative z-10 flex-1 w-full h-[calc(100vh-68px)] overflow-hidden bg-gradient-to-b from-[#181516]/85 via-[#0e0b0c]/95 to-[#181516]/85">
-                  <Suspense fallback={<div className="size-full bg-[#0e0b0c]" />}>
+                <div className="relative z-10 flex-1 w-full h-[calc(100vh-68px)] overflow-hidden bg-gradient-to-b from-[#F9EAE6]/85 via-[#F5E0DA]/90 to-[#F9EAE6]/85">
+                  <Suspense fallback={<div className="size-full bg-[#F9EAE6]" />}>
                     <WorksWheel
                       key={activeTab}
                       items={activeCollection.items}

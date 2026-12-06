@@ -373,7 +373,7 @@ export function WorksWheel({
                       className="size-full object-cover"
                     />
                     {action && item.href ? (
-                      <span className="bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] opacity-0 backdrop-blur-sm transition group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="bg-[#211D1D]/85 text-[#FFFEFA] pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] opacity-0 backdrop-blur-sm transition group-hover:translate-y-0 group-hover:opacity-100">
                         <svg
                           viewBox="0 0 12 12"
                           className="size-2.5"
@@ -418,7 +418,7 @@ export function WorksWheel({
       </div>
 
       <ol
-        className="hidden sm:block text-muted-foreground absolute top-[7.5%] right-[2.5%] text-right leading-[1.75]"
+        className="hidden sm:block text-[#893941]/75 absolute top-[7.5%] right-[2.5%] text-right leading-[1.75]"
         style={{ fontSize: metrics.index }}
       >
         {items.map((item, i) => (
@@ -427,8 +427,8 @@ export function WorksWheel({
               type="button"
               onClick={() => to(i + 1)}
               className={cn(
-                "focus-visible:outline-foreground cursor-pointer transition-colors outline-none focus-visible:outline-1",
-                i === active && "text-foreground font-medium",
+                "focus-visible:outline-[#893941] cursor-pointer transition-colors outline-none focus-visible:outline-1 hover:text-[#211D1D]",
+                i === active && "text-[#211D1D] font-semibold",
               )}
             >
               {item.title}

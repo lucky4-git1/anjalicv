@@ -638,8 +638,8 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             </div>
           </motion.div>
 
-          {/* Interactive Phone Mockup Carousel */}
-          <div className="max-w-6xl mx-auto px-4 w-full">
+          {/* Interactive 4-Up Scrollable Video Phone Showcase */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
             <Suspense fallback={<div className="min-h-[520px]" />}>
               <PhoneMockupBasic />
             </Suspense>

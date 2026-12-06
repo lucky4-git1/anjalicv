@@ -1,6 +1,6 @@
 "use client";
-import React, { useEffect, useState, useRef, useId } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import React, { useEffect, useState, useRef, useId, useCallback } from "react";
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "./use-mobile";
@@ -9,13 +9,17 @@ interface Iphone15ProProps extends React.SVGProps<SVGSVGElement> {
   width?: number | string;
   height?: number | string;
   src?: string;
+  videoSrc?: string;
+  muted?: boolean;
   alt?: string;
 }
 
 const Iphone15Pro: React.FC<Iphone15ProProps> = ({
-  width = 290,
+  width = "100%",
   height,
   src,
+  videoSrc,
+  muted = true,
   alt = "iPhone screen content",
   className,
   ...props
@@ -30,7 +34,7 @@ const Iphone15Pro: React.FC<Iphone15ProProps> = ({
         : undefined;
 
   return (
-    <div className={cn("relative filter drop-shadow-2xl", className)}>
+    <div className={cn("relative filter drop-shadow-xl", className)}>
       <svg
         width={width}
         height={computedHeight}
@@ -38,7 +42,10 @@ const Iphone15Pro: React.FC<Iphone15ProProps> = ({
         preserveAspectRatio="xMidYMid meet"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="transition-all duration-500 ease-in-out"
+        className={cn(
+          "transition-transform duration-300 ease-out",
+          width === "100%" ? "w-full h-auto" : ""
+        )}
         {...props}
       >
         {/* Outer frame */}
@@ -79,7 +86,7 @@ const Iphone15Pro: React.FC<Iphone15ProProps> = ({
           className="dark:fill-[#F5F5F5] fill-[#111111] dark:stroke-[#E0E0E0] stroke-[#222222] stroke-[0.5]"
           filter="drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.2))"
         />
-        {src && (
+        {(src || videoSrc) && (
           <foreignObject
             x="21.25"
             y="19.25"
@@ -95,19 +102,34 @@ const Iphone15Pro: React.FC<Iphone15ProProps> = ({
                 backgroundColor: "#111",
               }}
             >
-              <img
-                src={src}
-                alt={alt}
-                className="w-full h-full object-cover select-none pointer-events-none"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => {
-                  const filename = src.split("/").pop();
-                  if (filename && !src.includes("assets.solaceui.com")) {
-                    (e.currentTarget as HTMLImageElement).src = `https://assets.solaceui.com/solaceui-${filename}`;
-                  }
-                }}
-              />
+              {videoSrc ? (
+                <video
+                  src={videoSrc}
+                  poster={src}
+                  autoPlay
+                  loop
+                  muted={muted}
+                  playsInline
+                  preload="metadata"
+                  aria-label={alt}
+                  className="w-full h-full object-cover select-none"
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={alt}
+                  className="w-full h-full object-cover select-none pointer-events-none"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    if (!src) return;
+                    const filename = src.split("/").pop();
+                    if (filename && !src.includes("assets.solaceui.com")) {
+                      (e.currentTarget as HTMLImageElement).src = `https://assets.solaceui.com/solaceui-${filename}`;
+                    }
+                  }}
+                />
+              )}
             </div>
           </foreignObject>
         )}
@@ -149,6 +171,9 @@ const Iphone15Pro: React.FC<Iphone15ProProps> = ({
 export interface ImageItem {
   src: string;
   alt: string;
+  videoSrc?: string;
+  title?: string;
+  client?: string;
 }
 
 interface PhoneCarouselProps {
@@ -167,32 +192,33 @@ export const PhoneCarousel: React.FC<PhoneCarouselProps> = ({
   activeFeatureIndex = 0,
 }) => {
   const [isClient, setIsClient] = useState<boolean>(false);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [isHovering, setIsHovering] = useState<boolean>(false);
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState<boolean>(false);
+  const [canScrollRight, setCanScrollRight] = useState<boolean>(true);
+  const [unmutedIndex, setUnmutedIndex] = useState<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  useEffect(() => {
-    if (featureMode) return;
+  const updateScrollBounds = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  }, []);
 
-    let interval: ReturnType<typeof setInterval>;
-    if (!isPaused && !isHovering && images.length > 0) {
-      interval = setInterval(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-      }, 3200);
-    }
-    return () => clearInterval(interval);
-  }, [isPaused, isHovering, images.length, featureMode]);
+  useEffect(() => {
+    updateScrollBounds();
+    window.addEventListener("resize", updateScrollBounds);
+    return () => window.removeEventListener("resize", updateScrollBounds);
+  }, [updateScrollBounds, images.length]);
 
   if (!isClient) {
     return (
-      <div className="w-full h-[450px] flex items-center justify-center">
-        <div className="animate-pulse w-64 h-96 rounded-3xl bg-[#893941]/10"></div>
+      <div className="w-full h-[420px] flex items-center justify-center">
+        <div className="animate-pulse w-64 h-96 rounded-3xl bg-[#893941]/10" />
       </div>
     );
   }
@@ -268,135 +294,110 @@ export const PhoneCarousel: React.FC<PhoneCarouselProps> = ({
     );
   }
 
-  // NORMAL CAROUSEL MODE
-  const handlePrevious = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
+  // HORIZONTAL 4-UP SIDE-BY-SIDE VIDEO REEL TRACK
+  const scrollByStep = (direction: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(260, el.clientWidth * 0.52);
+    el.scrollBy({
+      left: direction === "right" ? step : -step,
+      behavior: "smooth",
+    });
   };
-
-  const handleNext = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-  };
-
-  const togglePause = () => {
-    setIsPaused((prev) => !prev);
-  };
-
-  const phoneWidth = isMobile ? 240 : 290;
 
   return (
     <section
-      className={cn("relative w-full py-4 md:py-6 overflow-hidden select-none", className)}
-      aria-label="iPhone product showcase"
+      className={cn("relative w-full py-2 md:py-4 select-none", className)}
+      aria-label="iPhone video reels showcase"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative">
-          {/* Main carousel container */}
-          <div
-            ref={carouselRef}
-            className="flex justify-center items-center min-h-[520px] sm:min-h-[590px] md:min-h-[630px] relative"
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-          >
-            <div className="relative flex justify-center items-center w-full h-full">
-              {images.map((image, index) => {
-                const isActive = index === currentIndex;
-                const isPrevious =
-                  index === currentIndex - 1 ||
-                  (currentIndex === 0 && index === images.length - 1);
-                const isNext =
-                  index === currentIndex + 1 ||
-                  (currentIndex === images.length - 1 && index === 0);
+      <div className="w-full">
+        {/* 4 phones visible side-by-side on desktop; extra phones reveal on horizontal scroll */}
+        <div
+          ref={trackRef}
+          onScroll={updateScrollBounds}
+          className="flex items-start gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((item, index) => {
+            const isMuted = unmutedIndex !== index;
+            return (
+              <div
+                key={`${item.alt}-${index}`}
+                className="group relative shrink-0 snap-start w-[66vw] max-w-[250px] sm:w-[calc((100%-1.5rem)/2.25)] sm:max-w-none lg:w-[calc((100%-3*1.5rem)/4)] flex flex-col items-center"
+              >
+                <div className="relative w-full transition-transform duration-300 group-hover:-translate-y-1.5">
+                  <Iphone15Pro
+                    width="100%"
+                    src={item.src}
+                    videoSrc={item.videoSrc}
+                    muted={isMuted}
+                    alt={item.alt}
+                  />
 
-                let transformStyle = "translateX(0) scale(0.85)";
-                if (isActive) {
-                  transformStyle = "translateX(0) scale(1)";
-                } else if (isPrevious) {
-                  transformStyle = isMobile
-                    ? "translateX(-45%) scale(0.85)"
-                    : "translateX(-65%) scale(0.9)";
-                } else if (isNext) {
-                  transformStyle = isMobile
-                    ? "translateX(45%) scale(0.85)"
-                    : "translateX(65%) scale(0.9)";
-                }
+                  {item.videoSrc && (
+                    <button
+                      type="button"
+                      onClick={() => setUnmutedIndex(isMuted ? index : null)}
+                      aria-label={isMuted ? `Unmute ${item.title || item.alt}` : `Mute ${item.title || item.alt}`}
+                      className="absolute bottom-5 right-5 z-20 w-8 h-8 rounded-full bg-[#211D1D]/75 hover:bg-[#893941] text-[#FFFEFA] border border-white/25 backdrop-blur-sm flex items-center justify-center transition-colors cursor-pointer shadow-md"
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-3.5 h-3.5" />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  )}
+                </div>
 
-                return (
-                  <div
-                    key={index}
-                    className={cn(
-                      "absolute top-1/2 -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] transform will-change-transform",
-                      isActive
-                        ? "z-20 opacity-100 cursor-pointer pointer-events-auto"
-                        : "opacity-0 pointer-events-none",
-                      isPrevious
-                        ? "opacity-45 z-10 filter brightness-[0.8] blur-[0.3px] pointer-events-auto cursor-pointer"
-                        : "",
-                      isNext
-                        ? "opacity-45 z-10 filter brightness-[0.8] blur-[0.3px] pointer-events-auto cursor-pointer"
-                        : "",
-                      !isActive && !isPrevious && !isNext ? "opacity-0 scale-75" : ""
+                {(item.title || item.client) && (
+                  <div className="mt-3 text-center px-2">
+                    {item.title && (
+                      <p className="font-serif text-base sm:text-lg text-[#893941] font-semibold leading-tight">
+                        {item.title}
+                      </p>
                     )}
-                    style={{
-                      transform: transformStyle,
-                    }}
-                    onClick={() => {
-                      if (isPrevious) handlePrevious();
-                      if (isNext) handleNext();
-                    }}
-                    aria-hidden={!isActive}
-                  >
-                    <div className="group transition-transform duration-300">
-                      <Iphone15Pro
-                        width={phoneWidth}
-                        height="auto"
-                        src={image.src}
-                        alt={image.alt}
-                        className="transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
+                    {item.client && (
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5E6623] mt-0.5">
+                        {item.client}
+                      </p>
+                    )}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-          {/* Controls */}
-          <div className="flex justify-center items-center gap-3 sm:gap-4 mt-4 z-30">
+        {/* Scroll Controls */}
+        {images.length > 4 && (
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-4">
             <Button
               variant="outline"
               size="icon"
-              onClick={handlePrevious}
-              className="rounded-full bg-[#2A2424]/80 backdrop-blur-md border-[#CB7885]/30 hover:bg-[#893941] hover:border-[#FFFEFA]/40 shadow-lg transition-all duration-200 text-[#F5F3EC]"
-              aria-label="Previous image"
+              onClick={() => scrollByStep("left")}
+              disabled={!canScrollLeft}
+              className="rounded-full bg-[#893941]/90 disabled:opacity-35 border-[#CB7885]/40 hover:bg-[#893941] text-[#FFFEFA] shadow-md transition-all duration-200 cursor-pointer"
+              aria-label="Scroll phones left"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
+
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#893941]/80 px-3 py-1 rounded-full bg-white/60 border border-[#CB7885]/25">
+              Scroll to explore all {images.length} reels
+            </span>
+
             <Button
               variant="outline"
               size="icon"
-              onClick={togglePause}
-              className="rounded-full bg-[#2A2424]/80 backdrop-blur-md border-[#CB7885]/30 hover:bg-[#893941] hover:border-[#FFFEFA]/40 shadow-lg transition-all duration-200 text-[#F5F3EC]"
-              aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
-            >
-              {isPaused ? (
-                <Play className="h-4 w-4 ml-0.5" />
-              ) : (
-                <Pause className="h-4 w-4" />
-              )}
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={handleNext}
-              className="rounded-full bg-[#2A2424]/80 backdrop-blur-md border-[#CB7885]/30 hover:bg-[#893941] hover:border-[#FFFEFA]/40 shadow-lg transition-all duration-200 text-[#F5F3EC]"
-              aria-label="Next image"
+              onClick={() => scrollByStep("right")}
+              disabled={!canScrollRight}
+              className="rounded-full bg-[#893941]/90 disabled:opacity-35 border-[#CB7885]/40 hover:bg-[#893941] text-[#FFFEFA] shadow-md transition-all duration-200 cursor-pointer"
+              aria-label="Scroll phones right"
             >
               <ChevronRight className="h-5 w-5" />
             </Button>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

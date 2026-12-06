@@ -596,7 +596,7 @@ export const AboutSideLily: React.FC = () => {
           p += tip * hv;
           vec3 q = (uR * p) * uScale;
           float w = 6.0 - q.z;
-          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.22)*uF, (-q.z*0.15 - uBias)*w, w);
+          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.26 * uScale)*uF, (-q.z*0.15 - uBias)*w, w);
           gl_PointSize = uPs * 6.0 / w;
           vC = vec4(aCol, uAlpha * (1.0 - 0.42*tip));
         }`
@@ -712,8 +712,8 @@ export const AboutSideLily: React.FC = () => {
 
         const asp = canvas.width / Math.max(1, canvas.height)
         const isSmall = window.innerWidth < 1024
-        const uF = Math.min(6 / (isSmall ? 1.65 : 1.75), (6 * asp) / (isSmall ? 1.5 : 1.6))
-        const smallScaleBoost = window.innerWidth < 640 ? 1.42 : isSmall ? 1.3 : 1.24
+        const uF = Math.min(6 / 2.55, (6 * asp) / (isSmall ? 2.0 : 2.15))
+        const scaleFactor = window.innerWidth < 640 ? 1.0 : isSmall ? 0.98 : 0.94
 
         gl.depthMask(true)
         gl.clearColor(0, 0, 0, 0)
@@ -728,12 +728,12 @@ export const AboutSideLily: React.FC = () => {
         gl.uniform1f(
           U.uPs,
           Math.max(
-            window.innerWidth < 640 ? 2.1 : 1.6,
-            (Math.min(canvas.height, canvas.width * 1.2) / 680) * (isSmall ? 2.6 : 2.25)
+            window.innerWidth < 640 ? 1.85 : 1.55,
+            (Math.min(canvas.height, canvas.width * 1.2) / 680) * (isSmall ? 2.2 : 2.0)
           )
         )
         gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55))
-        gl.uniform1f(U.uScale, (0.85 + 0.15 * easedEnter) * smallScaleBoost)
+        gl.uniform1f(U.uScale, (0.86 + 0.14 * easedEnter) * scaleFactor)
 
         gl.disable(gl.BLEND)
         gl.depthMask(true)

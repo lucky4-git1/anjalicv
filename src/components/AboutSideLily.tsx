@@ -596,7 +596,7 @@ export const AboutSideLily: React.FC = () => {
           p += tip * hv;
           vec3 q = (uR * p) * uScale;
           float w = 6.0 - q.z;
-          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.26 * uScale)*uF, (-q.z*0.15 - uBias)*w, w);
+          gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.06 * uScale)*uF, (-q.z*0.15 - uBias)*w, w);
           gl_PointSize = uPs * 6.0 / w;
           vC = vec4(aCol, uAlpha * (1.0 - 0.42*tip));
         }`

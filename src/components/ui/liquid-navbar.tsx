@@ -263,7 +263,7 @@ export function LiquidNavbar({
     const r = T.r * (1 - 0.3 * thin)
     if (s.glc) {
       const { gl: g, u } = s.glc
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight)
       g.uniform2f(u.uRes, s.w + PAD * 2, s.h + PAD * 2)
       g.uniform1f(u.uDpr, dpr)
@@ -307,9 +307,9 @@ export function LiquidNavbar({
     } else {
       bodies.forEach((B, i) => {
         const lead = i === s.lead
-        const k = lead ? 210 : 72
-        const c = lead ? 25 : 13
-        const f = !lead && now < s.lagFrom ? 0.08 : 1
+        const k = lead ? 240 : 105
+        const c = lead ? 28 : 17
+        const f = !lead && now < s.lagFrom ? 0.14 : 1
         B.v += (k * (T.x - B.x) - c * B.v) * dt * f
         B.x += B.v * dt
         const lo = PAD + 6 + s.q + T.r - 3, hi = PAD + s.w - 6 - s.q - T.r + 3
@@ -409,14 +409,14 @@ export function LiquidNavbar({
       s.ready = true
     } else if (Math.abs(nx - T.x) > 0.5) {
       s.lead = Math.abs(nx - s.a.x) <= Math.abs(nx - s.b.x) ? 0 : 1
-      s.lagFrom = performance.now() + 70
+      s.lagFrom = performance.now() + 45
       s.moving = true
       s.split = false
     }
     T.x = nx
     const cv = canvasRef.current
     if (cv) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const W = s.w + PAD * 2, Hh = s.h + PAD * 2
       if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
         cv.width = Math.round(W * dpr)
@@ -457,7 +457,11 @@ export function LiquidNavbar({
     let lastW = -1
     const ro = new ResizeObserver(() => {
       const w = navRef.current?.offsetWidth ?? 0
-      if (w !== lastW) { lastW = w; st.current.ready = false; measureRef.current() }
+      if (w !== lastW) {
+        if (lastW === -1) st.current.ready = false
+        lastW = w
+        measureRef.current()
+      }
     })
     if (navRef.current) ro.observe(navRef.current)
     return () => ro.disconnect()

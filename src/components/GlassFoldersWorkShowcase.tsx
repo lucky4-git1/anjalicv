@@ -10,7 +10,9 @@ import { LiquidButton } from "@/components/ui/liquid-button"
 
 const WorksWheel = lazy(() => import("@/components/ui/works-wheel"))
 
-const PINK_FOLDER_ART: Record<"reels" | "lookbooks" | "strategy", ArtRecipe> = {
+type CollectionKey = "reels" | "lookbooks" | "strategy" | "identity"
+
+const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
   reels: {
     style: "streak",
     colors: ["#fff4f6", "#f5cad2", "#cb7885", "#893941", "#f9eae6"],
@@ -38,12 +40,21 @@ const PINK_FOLDER_ART: Record<"reels" | "lookbooks" | "strategy", ArtRecipe> = {
     gloss: 0.32,
     veins: 0.2,
   },
+  identity: {
+    style: "marble",
+    colors: ["#fff4f6", "#e5a3af", "#cb7885", "#7a2c35", "#3d1218"],
+    scale: 0.7,
+    warp: 2.2,
+    angle: 0.35,
+    gloss: 0.38,
+    veins: 0.28,
+  },
 }
 
 export interface ShowcaseProject {
   id: string
   title: string
-  folder: "reels" | "lookbooks" | "strategy"
+  folder: CollectionKey
   meta: string
   image: string
   client: string
@@ -53,7 +64,7 @@ export interface ShowcaseProject {
 }
 
 const COLLECTIONS: Record<
-  "reels" | "lookbooks" | "strategy",
+  CollectionKey,
   {
     name: string
     badge: string
@@ -213,6 +224,52 @@ const COLLECTIONS: Record<
       },
     ],
   },
+  identity: {
+    name: "Brand Identity & Packaging",
+    badge: "Visual Systems ✦",
+    wheelLabel: "Identity '26",
+    tone: "dark",
+    art: "ember",
+    seed: 27,
+    files: [
+      { name: "Maison Velvet", meta: "Visual Identity · Packaging", art: "ember" },
+      { name: "Rosewood Monograph", meta: "Typography & Print System", art: "dusk" },
+      { name: "Kanso Skincare", meta: "Bottle & Box Architecture", art: "verdant" },
+      { name: "Élan Fragrance", meta: "Art Direction · Launch", art: "aurora" },
+    ],
+    items: [
+      {
+        title: "Maison Velvet",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80",
+        href: "#maison-velvet",
+      },
+      {
+        title: "Rosewood Monograph",
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80",
+        href: "#rosewood-monograph",
+      },
+      {
+        title: "Kanso Skincare",
+        image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=900&q=80",
+        href: "#kanso-skincare",
+      },
+      {
+        title: "Élan Fragrance",
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80",
+        href: "#elan-fragrance",
+      },
+      {
+        title: "Sienna Atelier Box",
+        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80",
+        href: "#sienna-atelier-box",
+      },
+      {
+        title: "Lumière Type Specimen",
+        image: "https://images.unsplash.com/photo-1513519245088-029295015038?auto=format&fit=crop&w=900&q=80",
+        href: "#lumiere-type",
+      },
+    ],
+  },
 }
 
 interface GlassFoldersWorkShowcaseProps {
@@ -222,8 +279,8 @@ interface GlassFoldersWorkShowcaseProps {
 export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> = ({
   onSelectProject,
 }) => {
-  const [activeTab, setActiveTab] = useState<"reels" | "lookbooks" | "strategy">("reels")
-  const [openFolder, setOpenFolder] = useState<"reels" | "lookbooks" | "strategy" | null>("reels")
+  const [activeTab, setActiveTab] = useState<CollectionKey>("reels")
+  const [openFolder, setOpenFolder] = useState<CollectionKey | null>("reels")
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [wheelActiveIndex, setWheelActiveIndex] = useState<number | undefined>(undefined)
 
@@ -247,7 +304,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
   }, [isModalOpen])
 
   // Clicking a folder: opens the folder AND launches the 3D Works Wheel Modal!
-  const handleFolderClick = (key: "reels" | "lookbooks" | "strategy") => {
+  const handleFolderClick = (key: CollectionKey) => {
     setActiveTab(key)
     setOpenFolder(key)
     setWheelActiveIndex(0)
@@ -255,7 +312,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
   }
 
   // Clicking a file inside the folder: opens modal directly spun to that card!
-  const handleFileClick = (key: "reels" | "lookbooks" | "strategy", index: number) => {
+  const handleFileClick = (key: CollectionKey, index: number) => {
     setActiveTab(key)
     setOpenFolder(key)
     setWheelActiveIndex(index)
@@ -287,8 +344,8 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
           </h3>
         </div>
 
-        {/* ── ROW OF 3 CLICKABLE GLASS FOLDERS ON THE DOTTED DESK ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-items-center items-end py-6">
+        {/* ── ROW OF 4 CLICKABLE GLASS FOLDERS ON THE DOTTED DESK ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-6 justify-items-center items-end py-6">
           {/* FOLDER 1: Viral Social Reels */}
           <div
             className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
@@ -302,7 +359,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
               tone="pink"
               art={PINK_FOLDER_ART.reels}
               seed={3}
-              width={310}
+              width={265}
               open={openFolder === "reels"}
               onOpenChange={(isOpen) => {
                 if (isOpen) handleFolderClick("reels")
@@ -338,7 +395,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
               tone="pink"
               art={PINK_FOLDER_ART.lookbooks}
               seed={11}
-              width={310}
+              width={265}
               action="more"
               open={openFolder === "lookbooks"}
               onOpenChange={(isOpen) => {
@@ -379,7 +436,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
               tone="pink"
               art={PINK_FOLDER_ART.strategy}
               seed={19}
-              width={310}
+              width={265}
               action="add"
               open={openFolder === "strategy"}
               onOpenChange={(isOpen) => {
@@ -400,6 +457,47 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
             >
               <Compass className="w-3.5 h-3.5" />
               <span>Open 3D Strategy Wheel ✦</span>
+            </button>
+          </div>
+
+          {/* FOLDER 4: Brand Identity & Packaging */}
+          <div
+            className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
+              activeTab === "identity" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
+            }`}
+            onClick={() => handleFolderClick("identity")}
+          >
+            <GlassFolder
+              label="Identity & Packaging"
+              meta="6 Projects"
+              tone="pink"
+              art={PINK_FOLDER_ART.identity}
+              seed={27}
+              width={265}
+              action="more"
+              open={openFolder === "identity"}
+              onOpenChange={(isOpen) => {
+                if (isOpen) handleFolderClick("identity")
+                else if (openFolder === "identity") setOpenFolder(null)
+              }}
+              files={COLLECTIONS.identity.files}
+              onFileSelect={(_, idx) => handleFileClick("identity", idx)}
+              menu={[
+                { label: "Open 3D Wheel", onSelect: () => handleFolderClick("identity") },
+                { label: "Share Collection" },
+              ]}
+            />
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                handleFolderClick("identity")
+              }}
+              className="mt-4 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer bg-[#CB7885] text-white font-bold shadow-lg hover:bg-[#b56572] active:scale-95"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>Open 3D Identity Wheel ✦</span>
             </button>
           </div>
         </div>
@@ -472,7 +570,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
 
                   {/* Center: Liquid Glass Button Navigation Bar */}
                   <nav className="flex items-center gap-1 sm:gap-2.5 p-1 rounded-full bg-black/40 border border-white/10 backdrop-blur-md shadow-inner overflow-x-auto max-w-full">
-                    {(["reels", "lookbooks", "strategy"] as const).map((key) => {
+                    {(["reels", "lookbooks", "strategy", "identity"] as const).map((key) => {
                       const col = COLLECTIONS[key]
                       const isActive = activeTab === key
                       return (

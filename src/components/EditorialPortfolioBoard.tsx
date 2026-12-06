@@ -383,7 +383,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
         ════════════════════════════════════════════════════════════════════ */}
         <section
           id="about"
-          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] min-h-[100dvh] flex items-center py-8 sm:py-10 scroll-mt-20"
+          className="relative left-1/2 -translate-x-1/2 w-[92vw] sm:w-[90vw] max-w-[1600px] min-h-[80dvh] sm:min-h-[86dvh] flex items-center py-6 sm:py-8 scroll-mt-20"
         >
           {/* PANEL 2: ABOUT ME + PROFILE + LILY — 90% Width Dusty Rose Editorial Panel */}
           <motion.div
@@ -391,7 +391,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full min-h-[calc(100dvh-5rem)] rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-8 lg:p-12 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
+            className="w-full lg:min-h-[68dvh] rounded-2xl sm:rounded-3xl bg-[#CB7885] text-[#211D1D] p-5 sm:p-7 lg:p-9 flex flex-col justify-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] relative overflow-hidden border border-[#D4D994]/30 will-change-transform"
           >
             <div>
               <motion.h2
@@ -399,7 +399,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#893941] leading-none mb-6 sm:mb-8 lg:mb-10"
+                className="text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#893941] leading-none mb-4 sm:mb-6 lg:mb-7"
               >
                 ABOUT ME
               </motion.h2>
@@ -482,7 +482,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </div>
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text */}
-                <div className="sm:col-span-12 lg:col-span-4 h-[360px] sm:h-[400px] lg:h-[480px] w-full relative flex items-center justify-center">
+                <div className="sm:col-span-12 lg:col-span-4 h-[320px] sm:h-[360px] lg:h-[420px] w-full relative flex items-center justify-center">
                   <Suspense fallback={null}>
                     <AboutSideLily />
                   </Suspense>

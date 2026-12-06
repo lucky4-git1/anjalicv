@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,15 +28,28 @@ export const RotatingPhonesShowcase: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    if (isPaused || isHovering) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || isHovering || !isVisible) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % ROTATING_PHONE_IMAGES.length);
     }, 3200);
     return () => clearInterval(interval);
-  }, [isPaused, isHovering]);
+  }, [isPaused, isHovering, isVisible]);
 
   const handlePrevious = () => {
     setCurrentIndex((prev) =>
@@ -52,6 +65,7 @@ export const RotatingPhonesShowcase: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] min-h-[100dvh] flex flex-col justify-center py-12 sm:py-16 overflow-hidden select-none bg-[#F9EAE6]"
       aria-label="Interactive Rotating iPhone Showcase"
     >
@@ -99,12 +113,12 @@ export const RotatingPhonesShowcase: React.FC = () => {
                   <div
                     key={index}
                     className={cn(
-                      "absolute top-1/2 -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] transform will-change-transform",
+                      "absolute transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
                       isActive
                         ? "z-20 opacity-100 cursor-pointer pointer-events-auto"
                         : "opacity-0 pointer-events-none",
                       isPrevious || isNext
-                        ? "opacity-45 z-10 filter brightness-[0.8] blur-[0.3px] pointer-events-auto cursor-pointer"
+                        ? "opacity-45 z-10 brightness-90 pointer-events-auto cursor-pointer"
                         : "",
                       !isActive && !isPrevious && !isNext
                         ? "opacity-0 scale-75"

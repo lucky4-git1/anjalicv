@@ -11,12 +11,14 @@
     <link rel="preload" as="image" href="/assets/lily/lily-full.png" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/anjali-rajput.png" fetchpriority="high" />
 
-    <!-- Google Fonts: Trimmed to active weights for faster first paint -->
+    <!-- Google Fonts & External Media DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://assets.solaceui.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#211D1D] text-[#F5F3EC] selection:bg-[#CB7885] selection:text-white antialiased overflow-x-hidden min-h-screen">
+  <body class="bg-[#F9EAE6] text-[#211D1D] selection:bg-[#CB7885] selection:text-white antialiased overflow-x-hidden min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

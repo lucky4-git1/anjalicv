@@ -182,6 +182,9 @@ export function WorksWheel({
   }, [stage, count]);
 
   const drag = React.useRef<number | null>(null);
+  const dragStartY = React.useRef<number | null>(null);
+  const didDrag = React.useRef(false);
+  const captured = React.useRef(false);
   const settling = React.useRef(0);
   const wakeRef = React.useRef<() => void>(() => {});
 
@@ -314,17 +317,42 @@ export function WorksWheel({
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           drag.current = event.clientY;
-          event.currentTarget.setPointerCapture(event.pointerId);
+          dragStartY.current = event.clientY;
+          didDrag.current = false;
+          captured.current = false;
         }}
         onPointerMove={(event) => {
           if (drag.current === null) return;
-          to(target.current + (drag.current - event.clientY) / DRAG_UNITS);
+          if (
+            !didDrag.current &&
+            dragStartY.current !== null &&
+            Math.abs(event.clientY - dragStartY.current) > 6
+          ) {
+            didDrag.current = true;
+            if (!captured.current) {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              captured.current = true;
+            }
+          }
+          if (didDrag.current) {
+            to(target.current + (drag.current - event.clientY) / DRAG_UNITS);
+          }
           drag.current = event.clientY;
         }}
         onPointerUp={() => {
           // Land on an item rather than between two.
           drag.current = null;
-          if (target.current > 1) to(Math.round(target.current));
+          dragStartY.current = null;
+          captured.current = false;
+          if (didDrag.current && target.current > 1) {
+            to(Math.round(target.current));
+          }
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+          dragStartY.current = null;
+          didDrag.current = false;
+          captured.current = false;
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
@@ -347,6 +375,11 @@ export function WorksWheel({
                   aria-selected={i === active}
                   href={item.href}
                   onClick={(e: React.MouseEvent) => {
+                    if (didDrag.current) {
+                      e.preventDefault();
+                      didDrag.current = false;
+                      return;
+                    }
                     if (onItemSelect) {
                       if (!item.href || item.href.startsWith("#")) e.preventDefault();
                       onItemSelect(item, i);

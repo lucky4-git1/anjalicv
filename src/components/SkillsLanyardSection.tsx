@@ -11,7 +11,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Design · 99%",
     team: "Creative · Haute",
     tone: 2,
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/art-direction.svg",
     bio: "Bespoke visual identities, editorial moodboards, and cohesive luxury campaign aesthetics.",
     tags: ["Visual Identity", "Moodboards", "Haute"],
     links: [{ label: "View Work", href: "#work" }],
@@ -22,7 +22,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Motion · 98%",
     team: "Production · Reels",
     tone: 3,
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/viral-reels.svg",
     bio: "High-retention short-form pacing, rhythmic sound design, and hook-driven storytelling.",
     tags: ["CapCut Pro", "Premiere", "Reels"],
     links: [{ label: "Watch Reels", href: "#work" }],
@@ -33,7 +33,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Analytics · 97%",
     team: "Strategy · Scale",
     tone: 4,
-    image: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/growth-strategy.svg",
     bio: "Data-backed content calendars, retention audits, and audience conversion funnels.",
     tags: ["IG / TikTok", "KPIs", "Funnels"],
     links: [{ label: "Explore", href: "#work" }],
@@ -44,7 +44,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Editorial · 96%",
     team: "Copy · Voice",
     tone: 5,
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/brand-storytelling.svg",
     bio: "Distinctive brand voice, narrative hooks, and editorial captions that spark community.",
     tags: ["Copywriting", "Hooks", "Tone"],
     links: [{ label: "Read More", href: "#about" }],
@@ -55,7 +55,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Aesthetics · 98%",
     team: "Design · Grid",
     tone: 2,
-    image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/feed-curation.svg",
     bio: "Color-graded Instagram grids, typography pairings, and tactile editorial layouts.",
     tags: ["Grid Design", "Lightroom", "Chic"],
     links: [{ label: "View Grid", href: "#work" }],
@@ -66,7 +66,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Partnerships · 95%",
     team: "Network · Talents",
     tone: 3,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/creator-ops.svg",
     bio: "Influencer seeding, talent casting, and creator-led launch campaigns that feel organic.",
     tags: ["Influencers", "Casting", "Launches"],
     links: [{ label: "Connect", href: "#contact" }],
@@ -77,7 +77,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Tools · 94%",
     team: "Figma · Templates",
     tone: 4,
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/design-systems.svg",
     bio: "Scalable social template kits, carousel systems, and interactive brand guidelines.",
     tags: ["Figma", "Motion UI", "Kits"],
     links: [{ label: "View Deck", href: "#work" }],
@@ -88,7 +88,7 @@ export const SKILLS_LANYARD_ITEMS: LanyardMember[] = [
     role: "Code · 92%",
     team: "Creative Tech",
     tone: 5,
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/skills/web-motion.svg",
     bio: "Interactive micro-sites, React & GSAP choreography, and tactile digital experiences.",
     tags: ["React", "GSAP", "WebGL"],
     links: [{ label: "Contact", href: "#contact" }],
@@ -133,7 +133,6 @@ export const SkillsLanyardSection: React.FC<SkillsLanyardSectionProps> = ({
       <div className="w-full max-w-[1540px] mx-auto px-2 sm:px-4">
         <TeamLanyardRail
           items={SKILLS_LANYARD_ITEMS}
-          eyebrow="Creative Arsenal • Interactive Wall"
           heading="Skills & Disciplines"
           caption="Brush along the rail to inspect a skill, pull a badge down, or click to flip it."
           autoplay={true}

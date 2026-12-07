@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect } from "react"
+import React, { Suspense, lazy, useState, useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import { motion } from "framer-motion"
 import {
@@ -270,6 +270,87 @@ const CUTE_SKILLS: CuteSkill[] = [
   }
 ]
 
+const ABOUT_BODY_TEXT =
+  "I craft viral Reels, aesthetic feeds, and data-driven growth strategies that elevate brand presence across Instagram, TikTok, and YouTube. Blending trend forecasting with creative direction, I produce captivating multi-platform content that drives genuine engagement and converts views into community."
+
+const AboutTypingText: React.FC<{ bio: string }> = ({ bio }) => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [started, setStarted] = useState(false)
+  const [bioCount, setBioCount] = useState(0)
+  const [bodyCount, setBodyCount] = useState(0)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setBioCount(bio.length)
+      setBodyCount(ABOUT_BODY_TEXT.length)
+      setStarted(true)
+      return
+    }
+    const el = containerRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [bio.length])
+
+  useEffect(() => {
+    if (!started) return
+    if (bioCount < bio.length) {
+      const id = window.setTimeout(() => setBioCount((c) => c + 1), 16)
+      return () => window.clearTimeout(id)
+    }
+    if (bodyCount < ABOUT_BODY_TEXT.length) {
+      const id = window.setTimeout(() => setBodyCount((c) => c + 2), 14)
+      return () => window.clearTimeout(id)
+    }
+  }, [started, bioCount, bodyCount, bio.length])
+
+  const typingBio = started && bioCount < bio.length
+  const typingBody = started && bioCount >= bio.length && bodyCount < ABOUT_BODY_TEXT.length
+
+  return (
+    <div
+      ref={containerRef}
+      className="sm:col-span-7 lg:col-span-5 space-y-4 sm:space-y-5 font-serif text-[#211D1D] text-center sm:text-left"
+    >
+      <p className="relative text-xl sm:text-2xl lg:text-[28px] font-normal italic text-[#893941] leading-[1.3] tracking-tight">
+        <span aria-hidden="true" className="opacity-0 select-none">
+          {bio}
+        </span>
+        <span className="sr-only">{bio}</span>
+        <span aria-hidden="true" className="absolute inset-0">
+          {bio.slice(0, bioCount)}
+          {typingBio && (
+            <span className="inline-block w-[2px] h-[0.95em] bg-[#893941] animate-pulse align-middle ml-0.5" />
+          )}
+        </span>
+      </p>
+
+      <p className="relative text-base sm:text-lg lg:text-[20px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide">
+        <span aria-hidden="true" className="opacity-0 select-none">
+          {ABOUT_BODY_TEXT}
+        </span>
+        <span className="sr-only">{ABOUT_BODY_TEXT}</span>
+        <span aria-hidden="true" className="absolute inset-0">
+          {ABOUT_BODY_TEXT.slice(0, bodyCount)}
+          {typingBody && (
+            <span className="inline-block w-[2px] h-[0.95em] bg-[#893941] animate-pulse align-middle ml-0.5" />
+          )}
+        </span>
+      </p>
+    </div>
+  )
+}
+
 interface EditorialPortfolioBoardProps {
   onOpenCvModal: () => void
   onOpenContactModal: () => void
@@ -487,26 +568,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 </motion.div>
 
                 {/* Personal Intro & Philosophy */}
-                <div className="sm:col-span-7 lg:col-span-5 space-y-4 sm:space-y-5 font-serif text-[#211D1D] text-center sm:text-left">
-                  <motion.p
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-xl sm:text-2xl lg:text-[28px] font-normal italic text-[#893941] leading-[1.3] tracking-tight"
-                  >
-                    {personal.bio}
-                  </motion.p>
-                  <motion.p
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-base sm:text-lg lg:text-[20px] font-light text-[#211D1D]/95 leading-relaxed tracking-wide"
-                  >
-                    I craft viral Reels, aesthetic feeds, and data-driven growth strategies that elevate brand presence across Instagram, TikTok, and YouTube. Blending trend forecasting with creative direction, I produce captivating multi-platform content that drives genuine engagement and converts views into community.
-                  </motion.p>
-                </div>
+                <AboutTypingText bio={personal.bio} />
 
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text (desktop only) */}
                 {isDesktop && (
@@ -545,16 +607,6 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-[#893941] font-normal tracking-wide">
               Work Sample
             </h2>
-
-            {/* Cursive Subtitle with Hairline and Sparkles */}
-            <div className="flex items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto mt-3 px-4">
-              <span className="text-[#CB7885] text-base sm:text-xl select-none animate-pulse">✦</span>
-              <span className="font-serif italic text-base sm:text-xl text-[#CB7885] tracking-wide whitespace-nowrap">
-                sample work sample
-              </span>
-              <div className="h-[1px] bg-gradient-to-r from-[#CB7885]/40 via-[#CB7885]/20 to-transparent flex-1 hidden sm:block" />
-              <span className="text-[#CB7885] text-xs sm:text-sm select-none">✧</span>
-            </div>
           </motion.div>
 
           {/* Interactive 4-Up Scrollable Video Phone Showcase */}

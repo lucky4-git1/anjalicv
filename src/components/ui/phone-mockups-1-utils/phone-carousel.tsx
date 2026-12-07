@@ -169,7 +169,7 @@ export const Iphone15Pro: React.FC<Iphone15ProProps> = ({
 };
 
 export interface ImageItem {
-  src: string;
+  src?: string;
   alt: string;
   videoSrc?: string;
   title?: string;

@@ -21,6 +21,7 @@ import {
 import confetti from "canvas-confetti"
 import { PORTFOLIO_DATA } from "../data/portfolioData"
 import type { WorksWheelItem } from "./ui/works-wheel"
+import { AboutSideLily } from "./AboutSideLily"
 
 const GlassFoldersWorkShowcase = lazy(() =>
   import("./GlassFoldersWorkShowcase").then((m) => ({
@@ -32,11 +33,6 @@ const RotatingPhonesShowcase = lazy(() => import("./RotatingPhonesShowcase"))
 const KoiPondContactSection = lazy(() =>
   import("./KoiPondContactSection").then((m) => ({
     default: m.KoiPondContactSection,
-  }))
-)
-const AboutSideLily = lazy(() =>
-  import("./AboutSideLily").then((m) => ({
-    default: m.AboutSideLily,
   }))
 )
 const SkillsLanyardSection = lazy(() =>
@@ -573,9 +569,7 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
                 {/* Interactive WebGL Point-Line Lily inside the About Me card beside the text (desktop only) */}
                 {isDesktop && (
                   <div className="hidden lg:flex lg:col-span-4 h-[430px] w-full relative items-center justify-center">
-                    <Suspense fallback={null}>
-                      <AboutSideLily />
-                    </Suspense>
+                    <AboutSideLily />
                   </div>
                 )}
               </div>

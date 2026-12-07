@@ -667,6 +667,8 @@ export const AboutSideLily: React.FC = () => {
       }
       resize()
       window.addEventListener("resize", resize)
+      const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null
+      ro?.observe(canvas)
 
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
       const onPointerMove = (e: PointerEvent) => {
@@ -696,7 +698,7 @@ export const AboutSideLily: React.FC = () => {
 
         const enterRaw = prefersReducedMotion
           ? 1
-          : Math.min(1, (now - enterStart) / 1650)
+          : Math.min(1, (now - enterStart) / 850)
         const easedEnter = 1 - Math.pow(1 - enterRaw, 4)
 
         mouse.x += (mouse.tx - mouse.x) * 0.05
@@ -774,9 +776,19 @@ export const AboutSideLily: React.FC = () => {
             }
           }
         },
-        { threshold: 0.05 }
+        { threshold: 0.01, rootMargin: "200px 0px" }
       )
       observer.observe(canvas)
+
+      // Immediately start rendering if already near/inside the viewport on mount
+      const initialRect = canvas.getBoundingClientRect()
+      if (initialRect.top < window.innerHeight + 200 && initialRect.bottom > -200) {
+        isVisible = true
+        hasEntered = true
+        enterStart = performance.now()
+        last = performance.now()
+        rafId = requestAnimationFrame(render)
+      }
 
       const onVisibility = () => {
         if (!document.hidden && isVisible && !rafId && !destroyed) {
@@ -788,30 +800,17 @@ export const AboutSideLily: React.FC = () => {
 
       ;(canvas as any).__cleanup = () => {
         window.removeEventListener("resize", resize)
+        ro?.disconnect()
         window.removeEventListener("pointermove", onPointerMove)
         document.removeEventListener("visibilitychange", onVisibility)
         observer.disconnect()
       }
     }
 
-    const rIC = (window as any).requestIdleCallback as
-      | ((cb: () => void, opts?: { timeout: number }) => number)
-      | undefined
-    const cIC = (window as any).cancelIdleCallback as
-      | ((id: number) => void)
-      | undefined
-    let idleId = 0
-    let fallbackTimer = 0
-    if (rIC) {
-      idleId = rIC(initScene, { timeout: 220 })
-    } else {
-      fallbackTimer = window.setTimeout(initScene, 60)
-    }
+    initScene()
 
     return () => {
       destroyed = true
-      if (idleId && cIC) cIC(idleId)
-      if (fallbackTimer) window.clearTimeout(fallbackTimer)
       if (rafId) cancelAnimationFrame(rafId)
       if ((canvas as any).__cleanup) (canvas as any).__cleanup()
     }

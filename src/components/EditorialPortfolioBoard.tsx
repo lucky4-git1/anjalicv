@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect } from "react"
+import { createPortal } from "react-dom"
 import { motion } from "framer-motion"
 import {
   Mail,
@@ -593,34 +594,43 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
       </div>
 
       {/* ── WORK SAMPLE DETAIL MODAL ── */}
-      {selectedSample && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#F5F3EC] text-[#211D1D] border-2 border-[#893941] rounded-2xl p-6 sm:p-8 shadow-2xl">
-            <button
-              onClick={() => setSelectedSample(null)}
-              className="absolute top-5 right-5 p-1.5 rounded-lg border border-[#893941]/30 text-[#893941] hover:bg-[#893941]/10 cursor-pointer transition-colors"
-              aria-label="Close modal"
+      {selectedSample &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1000000] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in"
+            onClick={() => setSelectedSample(null)}
+          >
+            <div
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#F5F3EC] text-[#211D1D] border-2 border-[#893941] rounded-2xl p-6 sm:p-8 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="w-4 h-4" />
-            </button>
+              <button
+                onClick={() => setSelectedSample(null)}
+                className="absolute top-5 right-5 p-1.5 rounded-lg border border-[#893941]/30 text-[#893941] hover:bg-[#893941]/10 cursor-pointer transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
 
-            <div className="mb-4">
-              <span className="text-[10px] font-mono uppercase text-[#893941] font-bold">
-                {selectedSample.client} • {selectedSample.category}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#893941] mt-0.5">
-                {selectedSample.title}
-              </h3>
-            </div>
-
-            <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#893941]/20 mb-6 bg-[#211D1D] relative group">
-              <img src={selectedSample.image} alt={selectedSample.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-[#CB7885] text-white flex items-center justify-center shadow-lg border border-white/50">
-                  <Play className="w-6 h-6 fill-white text-white ml-0.5" />
-                </div>
+              <div className="mb-4">
+                <span className="text-[10px] font-mono uppercase text-[#893941] font-bold">
+                  {selectedSample.client} • {selectedSample.category}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#893941] mt-0.5">
+                  {selectedSample.title}
+                </h3>
               </div>
-            </div>
+
+              <div className="w-full max-h-[52vh] rounded-xl overflow-hidden border border-[#893941]/20 mb-6 bg-[#F9EAE6] flex items-center justify-center">
+                <img
+                  src={selectedSample.image}
+                  alt={selectedSample.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full max-h-[52vh] object-contain"
+                />
+              </div>
 
             <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-white border border-[#893941]/15 mb-6 text-xs font-mono text-center">
               <div>
@@ -657,7 +667,8 @@ export const EditorialPortfolioBoard: React.FC<EditorialPortfolioBoardProps> = (
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )

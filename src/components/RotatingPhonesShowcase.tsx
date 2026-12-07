@@ -7,20 +7,16 @@ import { useIsMobile } from "./ui/phone-mockups-1-utils/use-mobile";
 
 const ROTATING_PHONE_IMAGES: ImageItem[] = [
   {
-    src: "https://assets.solaceui.com/solaceui-Behance-screen.png",
-    alt: "Behance app on iPhone",
+    src: "/assets/feed/feed-asn.jpg",
+    alt: "ASN Creations Instagram feed on iPhone",
   },
   {
-    src: "https://assets.solaceui.com/solaceui-Notion-screen.png",
-    alt: "Notion app on iPhone",
+    src: "/assets/feed/feed-rewritebot.jpg",
+    alt: "RewriteBot Instagram feed on iPhone",
   },
   {
-    src: "https://assets.solaceui.com/solaceui-One-screen.png",
-    alt: "One app on iPhone",
-  },
-  {
-    src: "https://assets.solaceui.com/solaceui-Reddit-nj7hwh.png",
-    alt: "Reddit app on iPhone",
+    src: "/assets/feed/feed-dprinfra.jpg",
+    alt: "DPR Infra Instagram feed on iPhone",
   },
 ];
 
@@ -67,12 +63,12 @@ export const RotatingPhonesShowcase: React.FC = () => {
     <section
       ref={sectionRef}
       className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] min-h-[100dvh] flex flex-col justify-center py-12 sm:py-16 overflow-hidden select-none bg-[#F9EAE6]"
-      aria-label="Interactive Rotating iPhone Showcase"
+      aria-label="Interactive Rotating Feed Showcase"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center mb-4 sm:mb-6">
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#893941] font-normal tracking-wide">
-            Featured Mobile Experiences
+            Feed
           </h3>
           <p className="text-xs sm:text-sm font-mono text-[#5E6623] mt-1.5">
             Click flanking screens or use controls to cycle • Auto-rotating showcase

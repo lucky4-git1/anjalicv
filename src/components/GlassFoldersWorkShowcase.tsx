@@ -49,10 +49,10 @@ const PINK_CARD_DESIGNS: Record<"blush" | "rose" | "petal" | "velvet", ArtRecipe
   },
 }
 
-type CollectionKey = "reels" | "lookbooks" | "strategy" | "identity"
+type CollectionKey = "construction" | "fashion" | "interiors" | "software"
 
 const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
-  reels: {
+  construction: {
     style: "streak",
     colors: ["#fff4f6", "#f5cad2", "#cb7885", "#893941", "#f9eae6"],
     scale: 0.72,
@@ -61,7 +61,7 @@ const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
     gloss: 0.28,
     veins: 0.15,
   },
-  lookbooks: {
+  fashion: {
     style: "marble",
     colors: ["#f9eae6", "#e8a8b3", "#cb7885", "#893941", "#5a1e26"],
     scale: 0.68,
@@ -70,7 +70,7 @@ const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
     gloss: 0.45,
     veins: 0.35,
   },
-  strategy: {
+  interiors: {
     style: "streak",
     colors: ["#ffeff3", "#e295a2", "#cb7885", "#9e424e", "#f9eae6"],
     scale: 0.75,
@@ -79,7 +79,7 @@ const PINK_FOLDER_ART: Record<CollectionKey, ArtRecipe> = {
     gloss: 0.32,
     veins: 0.2,
   },
-  identity: {
+  software: {
     style: "marble",
     colors: ["#fff4f6", "#e5a3af", "#cb7885", "#7a2c35", "#3d1218"],
     scale: 0.7,
@@ -115,198 +115,93 @@ const COLLECTIONS: Record<
     items: WorksWheelItem[]
   }
 > = {
-  reels: {
-    name: "Viral Social Reels",
-    badge: "Viral Campaigns ✿",
-    wheelLabel: "Reels '26",
+  construction: {
+    name: "Construction",
+    badge: "Infrastructure ✦",
+    wheelLabel: "Construction",
     tone: "light",
     art: "aurora",
     seed: 3,
     files: [
-      { name: "Komorebi Paris", meta: "4.2M Views · Reel", art: PINK_CARD_DESIGNS.blush },
-      { name: "Silk & Radiance", meta: "2.8M Views · Beauty", art: PINK_CARD_DESIGNS.rose },
-      { name: "Sovereign Muse", meta: "3.6M Views · Fashion", art: PINK_CARD_DESIGNS.petal },
-      { name: "Atelier Terre", meta: "1.9M Views · Ceramic", art: PINK_CARD_DESIGNS.velvet },
+      { name: "Construction 01", art: PINK_CARD_DESIGNS.blush },
+      { name: "Construction 02", art: PINK_CARD_DESIGNS.rose },
+      { name: "Construction 03", art: PINK_CARD_DESIGNS.petal },
+      { name: "Construction 04", art: PINK_CARD_DESIGNS.velvet },
     ],
     items: [
-      {
-        title: "Komorebi Paris",
-        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80",
-        href: "#komorebi-paris",
-      },
-      {
-        title: "Silk & Radiance",
-        image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
-        href: "#silk-radiance",
-      },
-      {
-        title: "Sovereign Muse",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
-        href: "#sovereign-muse",
-      },
-      {
-        title: "Atelier Terre",
-        image: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=80",
-        href: "#atelier-terre",
-      },
-      {
-        title: "Velvet Reverie",
-        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
-        href: "#velvet-reverie",
-      },
-      {
-        title: "L'Aura Golden Hour",
-        image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80",
-        href: "#laura-golden-hour",
-      },
-      {
-        title: "Éthérée Glow",
-        image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
-        href: "#etheree-glow",
-      },
+      { title: "Construction 01", image: "/assets/archives/construction/1.jpg", href: "#construction-1" },
+      { title: "Construction 02", image: "/assets/archives/construction/2.jpg", href: "#construction-2" },
+      { title: "Construction 03", image: "/assets/archives/construction/3.jpg", href: "#construction-3" },
+      { title: "Construction 04", image: "/assets/archives/construction/4.jpg", href: "#construction-4" },
+      { title: "Construction 05", image: "/assets/archives/construction/5.jpg", href: "#construction-5" },
+      { title: "Construction 06", image: "/assets/archives/construction/6.jpg", href: "#construction-6" },
+      { title: "Construction 07", image: "/assets/archives/construction/7.jpg", href: "#construction-7" },
     ],
   },
-  lookbooks: {
-    name: "Aesthetic Lookbooks",
-    badge: "Haute Monograph ♡",
-    wheelLabel: "Lookbook '26",
+  fashion: {
+    name: "Fashion",
+    badge: "Editorial Style ♡",
+    wheelLabel: "Fashion",
     tone: "dark",
     art: "ember",
     seed: 11,
     files: [
-      { name: "Chroma Velour", meta: "38 Pages · Monograph", art: PINK_CARD_DESIGNS.velvet },
-      { name: "L'Élixir Botanique", meta: "Packaging & Print", art: PINK_CARD_DESIGNS.blush },
-      { name: "Haute Bijoux", meta: "Jewelry Art Lookbook", art: PINK_CARD_DESIGNS.rose },
-      { name: "Terracotta Minimal", meta: "Ceramic Still Study", art: PINK_CARD_DESIGNS.petal },
+      { name: "Fashion 01", art: PINK_CARD_DESIGNS.velvet },
+      { name: "Fashion 02", art: PINK_CARD_DESIGNS.blush },
+      { name: "Fashion 03", art: PINK_CARD_DESIGNS.rose },
+      { name: "Fashion 04", art: PINK_CARD_DESIGNS.petal },
     ],
     items: [
-      {
-        title: "Chroma Velour",
-        image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80",
-        href: "#chroma-velour",
-      },
-      {
-        title: "L'Élixir Botanique",
-        image: "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=900&q=80",
-        href: "#elixir-botanique",
-      },
-      {
-        title: "Haute Bijoux",
-        image: "https://images.unsplash.com/photo-1608248597358-1e4242fa5214?auto=format&fit=crop&w=900&q=80",
-        href: "#haute-bijoux",
-      },
-      {
-        title: "Terracotta Minimal",
-        image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=80",
-        href: "#terracotta-minimal",
-      },
-      {
-        title: "Parisian Atelier",
-        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
-        href: "#parisian-atelier",
-      },
-      {
-        title: "Marble & Rose",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
-        href: "#marble-rose",
-      },
-      {
-        title: "Botanical Herbarium",
-        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80",
-        href: "#botanical-herbarium",
-      },
+      { title: "Fashion 01", image: "/assets/archives/fashion/1.jpg", href: "#fashion-1" },
+      { title: "Fashion 02", image: "/assets/archives/fashion/2.jpg", href: "#fashion-2" },
+      { title: "Fashion 03", image: "/assets/archives/fashion/3.jpg", href: "#fashion-3" },
+      { title: "Fashion 04", image: "/assets/archives/fashion/4.jpg", href: "#fashion-4" },
     ],
   },
-  strategy: {
-    name: "Brand Strategy & Growth",
-    badge: "Growth Engine ⚡",
-    wheelLabel: "Strategy '26",
+  interiors: {
+    name: "Interiors",
+    badge: "Spatial Design ✿",
+    wheelLabel: "Interiors",
     tone: "light",
     art: "verdant",
     seed: 19,
     files: [
-      { name: "Souverain Sanctuary", meta: "Digital Flagship · 74% Lift", art: PINK_CARD_DESIGNS.rose },
-      { name: "Nyx Aerospace", meta: "Experience Architecture", art: PINK_CARD_DESIGNS.petal },
-      { name: "Meta Growth Blueprint", meta: "Social Playbook · 3.5x", art: PINK_CARD_DESIGNS.blush },
-      { name: "Content Matrix '26", meta: "Editorial Grid Strategy", art: PINK_CARD_DESIGNS.velvet },
+      { name: "Interiors 01", art: PINK_CARD_DESIGNS.rose },
+      { name: "Interiors 02", art: PINK_CARD_DESIGNS.petal },
+      { name: "Interiors 03", art: PINK_CARD_DESIGNS.blush },
+      { name: "Interiors 04", art: PINK_CARD_DESIGNS.velvet },
     ],
     items: [
-      {
-        title: "Souverain Sanctuary",
-        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
-        href: "#souverain-sanctuary",
-      },
-      {
-        title: "Nyx Aerospace",
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
-        href: "#nyx-aerospace",
-      },
-      {
-        title: "Meta Growth Blueprint",
-        image: "https://images.unsplash.com/photo-1517976487588-e9f0d1a49ec3?auto=format&fit=crop&w=900&q=80",
-        href: "#meta-growth-blueprint",
-      },
-      {
-        title: "Content Matrix '26",
-        image: "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=900&q=80",
-        href: "#content-matrix",
-      },
-      {
-        title: "Luxury Flagship Atelier",
-        image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80",
-        href: "#luxury-flagship",
-      },
-      {
-        title: "Digital Sanctuary UI",
-        image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
-        href: "#digital-sanctuary",
-      },
+      { title: "Interiors 01", image: "/assets/archives/interiors/1.jpg", href: "#interiors-1" },
+      { title: "Interiors 02", image: "/assets/archives/interiors/2.jpg", href: "#interiors-2" },
+      { title: "Interiors 03", image: "/assets/archives/interiors/3.jpg", href: "#interiors-3" },
+      { title: "Interiors 04", image: "/assets/archives/interiors/4.jpg", href: "#interiors-4" },
+      { title: "Interiors 05", image: "/assets/archives/interiors/5.jpg", href: "#interiors-5" },
+      { title: "Interiors 06", image: "/assets/archives/interiors/6.jpg", href: "#interiors-6" },
+      { title: "Interiors 07", image: "/assets/archives/interiors/7.jpg", href: "#interiors-7" },
+      { title: "Interiors 08", image: "/assets/archives/interiors/8.jpg", href: "#interiors-8" },
+      { title: "Interiors 09", image: "/assets/archives/interiors/9.png", href: "#interiors-9" },
     ],
   },
-  identity: {
-    name: "Brand Identity & Packaging",
-    badge: "Visual Systems ✦",
-    wheelLabel: "Identity '26",
+  software: {
+    name: "Software",
+    badge: "Digital Product ⚡",
+    wheelLabel: "Software",
     tone: "dark",
     art: "ember",
     seed: 27,
     files: [
-      { name: "Maison Velvet", meta: "Visual Identity · Packaging", art: PINK_CARD_DESIGNS.petal },
-      { name: "Rosewood Monograph", meta: "Typography & Print System", art: PINK_CARD_DESIGNS.velvet },
-      { name: "Kanso Skincare", meta: "Bottle & Box Architecture", art: PINK_CARD_DESIGNS.blush },
-      { name: "Élan Fragrance", meta: "Art Direction · Launch", art: PINK_CARD_DESIGNS.rose },
+      { name: "Software 01", art: PINK_CARD_DESIGNS.petal },
+      { name: "Software 02", art: PINK_CARD_DESIGNS.velvet },
+      { name: "Software 03", art: PINK_CARD_DESIGNS.blush },
+      { name: "Software 04", art: PINK_CARD_DESIGNS.rose },
     ],
     items: [
-      {
-        title: "Maison Velvet",
-        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80",
-        href: "#maison-velvet",
-      },
-      {
-        title: "Rosewood Monograph",
-        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80",
-        href: "#rosewood-monograph",
-      },
-      {
-        title: "Kanso Skincare",
-        image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=900&q=80",
-        href: "#kanso-skincare",
-      },
-      {
-        title: "Élan Fragrance",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80",
-        href: "#elan-fragrance",
-      },
-      {
-        title: "Sienna Atelier Box",
-        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80",
-        href: "#sienna-atelier-box",
-      },
-      {
-        title: "Lumière Type Specimen",
-        image: "https://images.unsplash.com/photo-1513519245088-029295015038?auto=format&fit=crop&w=900&q=80",
-        href: "#lumiere-type",
-      },
+      { title: "Software 01", image: "/assets/archives/software/1.jpg", href: "#software-1" },
+      { title: "Software 02", image: "/assets/archives/software/2.jpg", href: "#software-2" },
+      { title: "Software 03", image: "/assets/archives/software/3.jpg", href: "#software-3" },
+      { title: "Software 04", image: "/assets/archives/software/4.jpg", href: "#software-4" },
+      { title: "Software 05", image: "/assets/archives/software/5.jpg", href: "#software-5" },
     ],
   },
 }
@@ -318,8 +213,8 @@ interface GlassFoldersWorkShowcaseProps {
 export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> = ({
   onSelectProject,
 }) => {
-  const [activeTab, setActiveTab] = useState<CollectionKey>("reels")
-  const [openFolder, setOpenFolder] = useState<CollectionKey | null>("reels")
+  const [activeTab, setActiveTab] = useState<CollectionKey>("construction")
+  const [openFolder, setOpenFolder] = useState<CollectionKey | null>("construction")
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [wheelActiveIndex, setWheelActiveIndex] = useState<number | undefined>(undefined)
 
@@ -385,68 +280,68 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
 
         {/* ── ROW OF 4 CLICKABLE GLASS FOLDERS ON THE DOTTED DESK ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-6 justify-items-center items-end py-6">
-          {/* FOLDER 1: Viral Social Reels */}
+          {/* FOLDER 1: Construction */}
           <div
             className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
-              activeTab === "reels" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
+              activeTab === "construction" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
             }`}
-            onClick={() => handleFolderClick("reels")}
+            onClick={() => handleFolderClick("construction")}
           >
             <GlassFolder
-              label="Viral Social Reels"
+              label="Construction"
               meta="7 Projects"
               tone="pink"
-              art={PINK_FOLDER_ART.reels}
+              art={PINK_FOLDER_ART.construction}
               seed={3}
               width={265}
-              open={openFolder === "reels"}
+              open={openFolder === "construction"}
               onOpenChange={(isOpen) => {
-                if (isOpen) handleFolderClick("reels")
-                else if (openFolder === "reels") setOpenFolder(null)
+                if (isOpen) handleFolderClick("construction")
+                else if (openFolder === "construction") setOpenFolder(null)
               }}
-              files={COLLECTIONS.reels.files}
+              files={COLLECTIONS.construction.files}
               hideFileLabels
-              onFileSelect={(_, idx) => handleFileClick("reels", idx)}
+              onFileSelect={(_, idx) => handleFileClick("construction", idx)}
             />
 
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                handleFolderClick("reels")
+                handleFolderClick("construction")
               }}
               className="mt-4 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer bg-[#D4D994] text-[#211D1D] font-bold shadow-lg hover:bg-[#c3c87e] active:scale-95"
             >
               <Compass className="w-3.5 h-3.5" />
-              <span>Open 3D Reel Wheel ✦</span>
+              <span>Open 3D Construction Wheel ✦</span>
             </button>
           </div>
 
-          {/* FOLDER 2: Aesthetic Lookbooks */}
+          {/* FOLDER 2: Fashion */}
           <div
             className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
-              activeTab === "lookbooks" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
+              activeTab === "fashion" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
             }`}
-            onClick={() => handleFolderClick("lookbooks")}
+            onClick={() => handleFolderClick("fashion")}
           >
             <GlassFolder
-              label="Aesthetic Lookbooks"
-              meta="7 Projects"
+              label="Fashion"
+              meta="4 Projects"
               tone="pink"
-              art={PINK_FOLDER_ART.lookbooks}
+              art={PINK_FOLDER_ART.fashion}
               seed={11}
               width={265}
               action="more"
-              open={openFolder === "lookbooks"}
+              open={openFolder === "fashion"}
               onOpenChange={(isOpen) => {
-                if (isOpen) handleFolderClick("lookbooks")
-                else if (openFolder === "lookbooks") setOpenFolder(null)
+                if (isOpen) handleFolderClick("fashion")
+                else if (openFolder === "fashion") setOpenFolder(null)
               }}
-              files={COLLECTIONS.lookbooks.files}
+              files={COLLECTIONS.fashion.files}
               hideFileLabels
-              onFileSelect={(_, idx) => handleFileClick("lookbooks", idx)}
+              onFileSelect={(_, idx) => handleFileClick("fashion", idx)}
               menu={[
-                { label: "Open 3D Wheel", onSelect: () => handleFolderClick("lookbooks") },
+                { label: "Open 3D Wheel", onSelect: () => handleFolderClick("fashion") },
                 { label: "Share Collection" },
               ]}
             />
@@ -455,78 +350,78 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                handleFolderClick("lookbooks")
+                handleFolderClick("fashion")
               }}
               className="mt-4 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer bg-[#CB7885] text-white font-bold shadow-lg hover:bg-[#b56572] active:scale-95"
             >
               <Compass className="w-3.5 h-3.5" />
-              <span>Open 3D Lookbook Wheel ✦</span>
+              <span>Open 3D Fashion Wheel ✦</span>
             </button>
           </div>
 
-          {/* FOLDER 3: Brand Strategy & Growth */}
+          {/* FOLDER 3: Interiors */}
           <div
             className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
-              activeTab === "strategy" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
+              activeTab === "interiors" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
             }`}
-            onClick={() => handleFolderClick("strategy")}
+            onClick={() => handleFolderClick("interiors")}
           >
             <GlassFolder
-              label="Strategy & Growth"
-              meta="6 Projects"
+              label="Interiors"
+              meta="9 Projects"
               tone="pink"
-              art={PINK_FOLDER_ART.strategy}
+              art={PINK_FOLDER_ART.interiors}
               seed={19}
               width={265}
               action="add"
-              open={openFolder === "strategy"}
+              open={openFolder === "interiors"}
               onOpenChange={(isOpen) => {
-                if (isOpen) handleFolderClick("strategy")
-                else if (openFolder === "strategy") setOpenFolder(null)
+                if (isOpen) handleFolderClick("interiors")
+                else if (openFolder === "interiors") setOpenFolder(null)
               }}
-              files={COLLECTIONS.strategy.files}
+              files={COLLECTIONS.interiors.files}
               hideFileLabels
-              onFileSelect={(_, idx) => handleFileClick("strategy", idx)}
+              onFileSelect={(_, idx) => handleFileClick("interiors", idx)}
             />
 
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                handleFolderClick("strategy")
+                handleFolderClick("interiors")
               }}
               className="mt-4 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer bg-[#D4D994] text-[#211D1D] font-bold shadow-lg hover:bg-[#c3c87e] active:scale-95"
             >
               <Compass className="w-3.5 h-3.5" />
-              <span>Open 3D Strategy Wheel ✦</span>
+              <span>Open 3D Interiors Wheel ✦</span>
             </button>
           </div>
 
-          {/* FOLDER 4: Brand Identity & Packaging */}
+          {/* FOLDER 4: Software */}
           <div
             className={`flex flex-col items-center transition-all duration-300 cursor-pointer ${
-              activeTab === "identity" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
+              activeTab === "software" ? "scale-105" : "opacity-85 hover:opacity-100 hover:scale-[1.02]"
             }`}
-            onClick={() => handleFolderClick("identity")}
+            onClick={() => handleFolderClick("software")}
           >
             <GlassFolder
-              label="Identity & Packaging"
-              meta="6 Projects"
+              label="Software"
+              meta="5 Projects"
               tone="pink"
-              art={PINK_FOLDER_ART.identity}
+              art={PINK_FOLDER_ART.software}
               seed={27}
               width={265}
               action="more"
-              open={openFolder === "identity"}
+              open={openFolder === "software"}
               onOpenChange={(isOpen) => {
-                if (isOpen) handleFolderClick("identity")
-                else if (openFolder === "identity") setOpenFolder(null)
+                if (isOpen) handleFolderClick("software")
+                else if (openFolder === "software") setOpenFolder(null)
               }}
-              files={COLLECTIONS.identity.files}
+              files={COLLECTIONS.software.files}
               hideFileLabels
-              onFileSelect={(_, idx) => handleFileClick("identity", idx)}
+              onFileSelect={(_, idx) => handleFileClick("software", idx)}
               menu={[
-                { label: "Open 3D Wheel", onSelect: () => handleFolderClick("identity") },
+                { label: "Open 3D Wheel", onSelect: () => handleFolderClick("software") },
                 { label: "Share Collection" },
               ]}
             />
@@ -535,12 +430,12 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                handleFolderClick("identity")
+                handleFolderClick("software")
               }}
               className="mt-4 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer bg-[#CB7885] text-white font-bold shadow-lg hover:bg-[#b56572] active:scale-95"
             >
               <Compass className="w-3.5 h-3.5" />
-              <span>Open 3D Identity Wheel ✦</span>
+              <span>Open 3D Software Wheel ✦</span>
             </button>
           </div>
         </div>
@@ -613,7 +508,7 @@ export const GlassFoldersWorkShowcase: React.FC<GlassFoldersWorkShowcaseProps> =
 
                   {/* Center: Liquid Glass Button Navigation Bar */}
                   <nav className="flex items-center gap-1 sm:gap-2.5 p-1 rounded-full bg-[#893941]/10 border border-[#893941]/15 backdrop-blur-md shadow-inner overflow-x-auto max-w-full">
-                    {(["reels", "lookbooks", "strategy", "identity"] as const).map((key) => {
+                    {(["construction", "fashion", "interiors", "software"] as const).map((key) => {
                       const col = COLLECTIONS[key]
                       const isActive = activeTab === key
                       return (

@@ -70,9 +70,6 @@ export const RotatingPhonesShowcase: React.FC = () => {
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#893941] font-normal tracking-wide">
             Feed
           </h3>
-          <p className="text-xs sm:text-sm font-mono text-[#5E6623] mt-1.5">
-            Click flanking screens or use controls to cycle • Auto-rotating showcase
-          </p>
         </div>
 
         <div className="relative">
